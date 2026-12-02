@@ -5,7 +5,7 @@
       "@version": 1.1,
       "@protected": true,
       "gs1": "https://ref.gs1.org/voc/",
-      "sai": "https://ref.gs1.ch/voc/site-access/",
+      "sai": "https://ref.gs1.ch/voc/sai/",
       "schema": "http://schema.org/",
       "xsd": "http://www.w3.org/2001/XMLSchema#",
       "skos": "http://www.w3.org/2004/02/skos/core#",

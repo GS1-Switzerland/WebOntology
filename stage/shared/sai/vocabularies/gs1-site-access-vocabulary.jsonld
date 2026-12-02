@@ -2,7 +2,7 @@
   "@context": {
     "@version": 1.1,
     "gs1": "https://ref.gs1.org/voc/",
-    "sai": "https://ref.gs1.ch/voc/site-access/",
+    "sai": "https://ref.gs1.ch/voc/sai/",
     "schema": "http://schema.org/",
     "owl": "http://www.w3.org/2002/07/owl#",
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
@@ -58,7 +58,7 @@
   },
   "@graph": [
     {
-      "@id": "https://ref.gs1.ch/voc/site-access/",
+      "@id": "https://ref.gs1.ch/voc/sai/",
       "@type": "owl:Ontology",
       "title": [
         {
@@ -80,19 +80,19 @@
       ],
       "description": [
         {
-          "@value": "Begriffe zur Beschreibung, wie ein physischer Standort (GLN-identifizierter gs1:Place) von Besuchern, Lieferfahrern, Lieferanten, Auftragnehmern und Mitarbeitenden gefunden und betreten werden kann: Zugangspunkte, Anweisungen, Beschränkungen, Zugangszeiten, Registrierung und Kontakte. Nutzlastvokabular für die GS1-Digital-Link-Linktypen gs1:siteAccessInstructions (siehe Hinweis zu gs1:siteAccessRequirements), gs1:logisticsInfo und gs1:scheduleTime. Zuerst werden GS1-WebVoc-Begriffe wiederverwendet (gs1:Place, gs1:containsPlace, gs1:locationRole, gs1:ContactPoint, gs1:contactRoleCode, gs1:PostalAddress, gs1:GeoCoordinates, gs1:QuantitativeValue, gs1:referencedFile …), danach schema.org; nur Lücken werden als neue Begriffe definiert. Begriffe dieses Moduls tragen das Präfix sai: (https://ref.gs1.ch/voc/site-access/); wiederverwendete GS1-WebVoc-Begriffe behalten gs1:. Alle sai:-Begriffe sind VORGESCHLAGEN und können in das GS1 Web Vocabulary übernommen werden. Version 0.3.0 ergänzt Gebäude-, Etagen- und Einheitsangaben, Übergabeanforderungen, Direktkontakte mit Einsatzanlass, warenartspezifische Annahmezeiten, jährlich wiederkehrende Schließzeiten sowie Anmelde- und Einweisungsdetails.",
+          "@value": "Begriffe zur Beschreibung, wie ein physischer Standort (GLN-identifizierter gs1:Place) von Besuchern, Lieferfahrern, Lieferanten, Auftragnehmern und Mitarbeitenden gefunden und betreten werden kann: Zugangspunkte, Anweisungen, Beschränkungen, Zugangszeiten, Registrierung und Kontakte. Nutzlastvokabular für die GS1-Digital-Link-Linktypen gs1:siteAccessInstructions (siehe Hinweis zu gs1:siteAccessRequirements), gs1:logisticsInfo und gs1:scheduleTime. Zuerst werden GS1-WebVoc-Begriffe wiederverwendet (gs1:Place, gs1:containsPlace, gs1:locationRole, gs1:ContactPoint, gs1:contactRoleCode, gs1:PostalAddress, gs1:GeoCoordinates, gs1:QuantitativeValue, gs1:referencedFile …), danach schema.org; nur Lücken werden als neue Begriffe definiert. Begriffe dieses Moduls tragen das Präfix sai: (https://ref.gs1.ch/voc/sai/); wiederverwendete GS1-WebVoc-Begriffe behalten gs1:. Alle sai:-Begriffe sind VORGESCHLAGEN und können in das GS1 Web Vocabulary übernommen werden. Version 0.3.0 ergänzt Gebäude-, Etagen- und Einheitsangaben, Übergabeanforderungen, Direktkontakte mit Einsatzanlass, warenartspezifische Annahmezeiten, jährlich wiederkehrende Schließzeiten sowie Anmelde- und Einweisungsdetails.",
           "@language": "de"
         },
         {
-          "@value": "Terms for describing how a physical site (GLN-identified gs1:Place) can be found and accessed by visitors, delivery drivers, suppliers, contractors and employees: access points, instructions, restrictions, access times, registration and contacts. Payload vocabulary for the GS1 Digital Link link types gs1:siteAccessInstructions (see note on gs1:siteAccessRequirements), gs1:logisticsInfo and gs1:scheduleTime. GS1 WebVoc terms are re-used first (gs1:Place, gs1:containsPlace, gs1:locationRole, gs1:ContactPoint, gs1:contactRoleCode, gs1:PostalAddress, gs1:GeoCoordinates, gs1:QuantitativeValue, gs1:referencedFile ...), then schema.org; only gaps are defined as new terms. Terms defined by this module use the prefix sai: (https://ref.gs1.ch/voc/site-access/); re-used GS1 WebVoc terms keep gs1:. All sai: terms are PROPOSED and can be moved into the GS1 Web Vocabulary.",
+          "@value": "Terms for describing how a physical site (GLN-identified gs1:Place) can be found and accessed by visitors, delivery drivers, suppliers, contractors and employees: access points, instructions, restrictions, access times, registration and contacts. Payload vocabulary for the GS1 Digital Link link types gs1:siteAccessInstructions (see note on gs1:siteAccessRequirements), gs1:logisticsInfo and gs1:scheduleTime. GS1 WebVoc terms are re-used first (gs1:Place, gs1:containsPlace, gs1:locationRole, gs1:ContactPoint, gs1:contactRoleCode, gs1:PostalAddress, gs1:GeoCoordinates, gs1:QuantitativeValue, gs1:referencedFile ...), then schema.org; only gaps are defined as new terms. Terms defined by this module use the prefix sai: (https://ref.gs1.ch/voc/sai/); re-used GS1 WebVoc terms keep gs1:. All sai: terms are PROPOSED and can be moved into the GS1 Web Vocabulary.",
           "@language": "en"
         },
         {
-          "@value": "Termes pour décrire comment un site physique (gs1:Place identifié par un GLN) peut être trouvé et accédé par des visiteurs, chauffeurs-livreurs, fournisseurs, prestataires externes et employés : points d’accès, instructions, restrictions, horaires d’accès, enregistrement et contacts. Vocabulaire de charge utile pour les types de lien GS1 Digital Link gs1:siteAccessInstructions (voir la note sur gs1:siteAccessRequirements), gs1:logisticsInfo et gs1:scheduleTime. Les termes GS1 WebVoc sont réutilisés en premier (gs1:Place, gs1:containsPlace, gs1:locationRole, gs1:ContactPoint, gs1:contactRoleCode, gs1:PostalAddress, gs1:GeoCoordinates, gs1:QuantitativeValue, gs1:referencedFile …), puis schema.org ; seules les lacunes sont définies comme nouveaux termes. Les termes de ce module utilisent le préfixe sai: (https://ref.gs1.ch/voc/site-access/) ; les termes GS1 WebVoc réutilisés gardent gs1:. Tous les termes sai: sont PROPOSÉS et peuvent être intégrés au GS1 Web Vocabulary. La version 0.3.0 ajoute les détails de bâtiment, d’étage et d’unité, les exigences de remise, les contacts directs avec motif d’utilisation, les horaires de réception par type de marchandise, les fermetures annuelles récurrentes ainsi que les détails d’enregistrement et d’induction.",
+          "@value": "Termes pour décrire comment un site physique (gs1:Place identifié par un GLN) peut être trouvé et accédé par des visiteurs, chauffeurs-livreurs, fournisseurs, prestataires externes et employés : points d’accès, instructions, restrictions, horaires d’accès, enregistrement et contacts. Vocabulaire de charge utile pour les types de lien GS1 Digital Link gs1:siteAccessInstructions (voir la note sur gs1:siteAccessRequirements), gs1:logisticsInfo et gs1:scheduleTime. Les termes GS1 WebVoc sont réutilisés en premier (gs1:Place, gs1:containsPlace, gs1:locationRole, gs1:ContactPoint, gs1:contactRoleCode, gs1:PostalAddress, gs1:GeoCoordinates, gs1:QuantitativeValue, gs1:referencedFile …), puis schema.org ; seules les lacunes sont définies comme nouveaux termes. Les termes de ce module utilisent le préfixe sai: (https://ref.gs1.ch/voc/sai/) ; les termes GS1 WebVoc réutilisés gardent gs1:. Tous les termes sai: sont PROPOSÉS et peuvent être intégrés au GS1 Web Vocabulary. La version 0.3.0 ajoute les détails de bâtiment, d’étage et d’unité, les exigences de remise, les contacts directs avec motif d’utilisation, les horaires de réception par type de marchandise, les fermetures annuelles récurrentes ainsi que les détails d’enregistrement et d’induction.",
           "@language": "fr"
         },
         {
-          "@value": "Termini per descrivere come un sito fisico (gs1:Place identificato da un GLN) può essere trovato e raggiunto da visitatori, autisti addetti alle consegne, fornitori, appaltatori e dipendenti: punti di accesso, istruzioni, restrizioni, orari di accesso, registrazione e contatti. Vocabolario del payload per i tipi di collegamento GS1 Digital Link gs1:siteAccessInstructions (vedi la nota su gs1:siteAccessRequirements), gs1:logisticsInfo e gs1:scheduleTime. Si riutilizzano per primi i termini GS1 WebVoc (gs1:Place, gs1:containsPlace, gs1:locationRole, gs1:ContactPoint, gs1:contactRoleCode, gs1:PostalAddress, gs1:GeoCoordinates, gs1:QuantitativeValue, gs1:referencedFile …), poi schema.org; solo le lacune sono definite come nuovi termini. I termini di questo modulo usano il prefisso sai: (https://ref.gs1.ch/voc/site-access/); i termini GS1 WebVoc riutilizzati mantengono gs1:. Tutti i termini sai: sono PROPOSTI e possono essere integrati nel GS1 Web Vocabulary. La versione 0.3.0 aggiunge dettagli su edificio, piano e unità, requisiti di consegna, contatti diretti con motivo d’uso, orari di ricevimento per tipo di merce, chiusure annuali ricorrenti e dettagli su registrazione e formazione.",
+          "@value": "Termini per descrivere come un sito fisico (gs1:Place identificato da un GLN) può essere trovato e raggiunto da visitatori, autisti addetti alle consegne, fornitori, appaltatori e dipendenti: punti di accesso, istruzioni, restrizioni, orari di accesso, registrazione e contatti. Vocabolario del payload per i tipi di collegamento GS1 Digital Link gs1:siteAccessInstructions (vedi la nota su gs1:siteAccessRequirements), gs1:logisticsInfo e gs1:scheduleTime. Si riutilizzano per primi i termini GS1 WebVoc (gs1:Place, gs1:containsPlace, gs1:locationRole, gs1:ContactPoint, gs1:contactRoleCode, gs1:PostalAddress, gs1:GeoCoordinates, gs1:QuantitativeValue, gs1:referencedFile …), poi schema.org; solo le lacune sono definite come nuovi termini. I termini di questo modulo usano il prefisso sai: (https://ref.gs1.ch/voc/sai/); i termini GS1 WebVoc riutilizzati mantengono gs1:. Tutti i termini sai: sono PROPOSTI e possono essere integrati nel GS1 Web Vocabulary. La versione 0.3.0 aggiunge dettagli su edificio, piano e unità, requisiti di consegna, contatti diretti con motivo d’uso, orari di ricevimento per tipo di merce, chiusure annuali ricorrenti e dettagli su registrazione e formazione.",
           "@language": "it"
         }
       ],
@@ -149,7 +149,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -197,7 +197,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -240,7 +240,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -283,7 +283,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -335,7 +335,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -378,7 +378,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -421,7 +421,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -464,7 +464,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -507,7 +507,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -550,7 +550,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -598,7 +598,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -641,7 +641,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -689,7 +689,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -732,7 +732,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -775,7 +775,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -818,7 +818,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -861,7 +861,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -909,7 +909,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -952,7 +952,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -995,7 +995,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1038,7 +1038,7 @@
         }
       ],
       "subClassOf": "schema:Thing",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1087,7 +1087,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1130,7 +1130,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1173,7 +1173,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1216,7 +1216,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1259,7 +1259,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1302,7 +1302,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1345,7 +1345,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1387,7 +1387,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1429,7 +1429,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1471,7 +1471,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1513,7 +1513,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1555,7 +1555,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1597,7 +1597,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1639,7 +1639,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1681,7 +1681,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1723,7 +1723,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1765,7 +1765,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1807,7 +1807,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1849,7 +1849,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1891,7 +1891,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1933,7 +1933,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -1975,7 +1975,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2017,7 +2017,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2059,7 +2059,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2101,7 +2101,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2143,7 +2143,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2185,7 +2185,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2231,7 +2231,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionModeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2277,7 +2277,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionModeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2323,7 +2323,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionModeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2369,7 +2369,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionModeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2415,7 +2415,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2461,7 +2461,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2507,7 +2507,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2553,7 +2553,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2599,7 +2599,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2645,7 +2645,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2691,7 +2691,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2737,7 +2737,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2783,7 +2783,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2829,7 +2829,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2875,7 +2875,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2921,7 +2921,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -2967,7 +2967,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3013,7 +3013,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3059,7 +3059,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3105,7 +3105,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3151,7 +3151,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3197,7 +3197,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3243,7 +3243,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3289,7 +3289,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3335,7 +3335,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3381,7 +3381,7 @@
         }
       ],
       "inScheme": "sai:AccessRestrictionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3427,7 +3427,7 @@
         }
       ],
       "inScheme": "sai:AccessTimeWindowTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3473,7 +3473,7 @@
         }
       ],
       "inScheme": "sai:AccessTimeWindowTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3519,7 +3519,7 @@
         }
       ],
       "inScheme": "sai:AccessTimeWindowTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3565,7 +3565,7 @@
         }
       ],
       "inScheme": "sai:AccessTimeWindowTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3611,7 +3611,7 @@
         }
       ],
       "inScheme": "sai:AccessTimeWindowTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3657,7 +3657,7 @@
         }
       ],
       "inScheme": "sai:AccessTimeWindowTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3703,7 +3703,7 @@
         }
       ],
       "inScheme": "sai:AccessTimeWindowTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3749,7 +3749,7 @@
         }
       ],
       "inScheme": "sai:AccessTimeWindowTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3795,7 +3795,7 @@
         }
       ],
       "inScheme": "sai:ClosureReasonCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3841,7 +3841,7 @@
         }
       ],
       "inScheme": "sai:ClosureReasonCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3887,7 +3887,7 @@
         }
       ],
       "inScheme": "sai:ClosureReasonCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3933,7 +3933,7 @@
         }
       ],
       "inScheme": "sai:ClosureReasonCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -3979,7 +3979,7 @@
         }
       ],
       "inScheme": "sai:ClosureReasonCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4025,7 +4025,7 @@
         }
       ],
       "inScheme": "sai:ClosureReasonCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4071,7 +4071,7 @@
         }
       ],
       "inScheme": "sai:ClosureReasonCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4117,7 +4117,7 @@
         }
       ],
       "inScheme": "gs1:ContactRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4163,7 +4163,7 @@
         }
       ],
       "inScheme": "gs1:ContactRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4209,7 +4209,7 @@
         }
       ],
       "inScheme": "gs1:ContactRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4255,7 +4255,7 @@
         }
       ],
       "inScheme": "gs1:ContactRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4301,7 +4301,7 @@
         }
       ],
       "inScheme": "gs1:ContactRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4347,7 +4347,7 @@
         }
       ],
       "inScheme": "gs1:ContactRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4393,7 +4393,7 @@
         }
       ],
       "inScheme": "sai:ContactUseCaseCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4439,7 +4439,7 @@
         }
       ],
       "inScheme": "sai:ContactUseCaseCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4485,7 +4485,7 @@
         }
       ],
       "inScheme": "sai:ContactUseCaseCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4531,7 +4531,7 @@
         }
       ],
       "inScheme": "sai:ContactUseCaseCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4577,7 +4577,7 @@
         }
       ],
       "inScheme": "sai:ContactUseCaseCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4623,7 +4623,7 @@
         }
       ],
       "inScheme": "sai:ContactUseCaseCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4669,7 +4669,7 @@
         }
       ],
       "inScheme": "sai:ContactUseCaseCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4715,7 +4715,7 @@
         }
       ],
       "inScheme": "sai:ContactUseCaseCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4761,7 +4761,7 @@
         }
       ],
       "inScheme": "sai:GoodsTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4807,7 +4807,7 @@
         }
       ],
       "inScheme": "sai:GoodsTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4853,7 +4853,7 @@
         }
       ],
       "inScheme": "sai:GoodsTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4899,7 +4899,7 @@
         }
       ],
       "inScheme": "sai:GoodsTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4945,7 +4945,7 @@
         }
       ],
       "inScheme": "sai:GoodsTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -4991,7 +4991,7 @@
         }
       ],
       "inScheme": "sai:GoodsTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5037,7 +5037,7 @@
         }
       ],
       "inScheme": "sai:HandoverMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5083,7 +5083,7 @@
         }
       ],
       "inScheme": "sai:HandoverMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5129,7 +5129,7 @@
         }
       ],
       "inScheme": "sai:HandoverMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5175,7 +5175,7 @@
         }
       ],
       "inScheme": "sai:HandoverMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5221,7 +5221,7 @@
         }
       ],
       "inScheme": "sai:HandoverMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5267,7 +5267,7 @@
         }
       ],
       "inScheme": "sai:HandoverMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5313,7 +5313,7 @@
         }
       ],
       "inScheme": "sai:HandoverMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5359,7 +5359,7 @@
         }
       ],
       "inScheme": "sai:IdDocumentHandlingCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5405,7 +5405,7 @@
         }
       ],
       "inScheme": "sai:IdDocumentHandlingCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5451,7 +5451,7 @@
         }
       ],
       "inScheme": "sai:IdDocumentHandlingCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5497,7 +5497,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5543,7 +5543,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5589,7 +5589,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5635,7 +5635,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5681,7 +5681,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5727,7 +5727,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5773,7 +5773,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5819,7 +5819,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5865,7 +5865,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5911,7 +5911,7 @@
         }
       ],
       "inScheme": "gs1:LocationRoleTypeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -5957,7 +5957,7 @@
         }
       ],
       "inScheme": "sai:ProofOfDeliveryCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6003,7 +6003,7 @@
         }
       ],
       "inScheme": "sai:ProofOfDeliveryCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6049,7 +6049,7 @@
         }
       ],
       "inScheme": "sai:ProofOfDeliveryCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6095,7 +6095,7 @@
         }
       ],
       "inScheme": "sai:ProofOfDeliveryCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6141,7 +6141,7 @@
         }
       ],
       "inScheme": "sai:ProofOfDeliveryCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6187,7 +6187,7 @@
         }
       ],
       "inScheme": "sai:ProofOfDeliveryCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6233,7 +6233,7 @@
         }
       ],
       "inScheme": "sai:ProofOfDeliveryCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6279,7 +6279,7 @@
         }
       ],
       "inScheme": "sai:ProofOfDeliveryCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6325,7 +6325,7 @@
         }
       ],
       "inScheme": "sai:RecurrenceCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6371,7 +6371,7 @@
         }
       ],
       "inScheme": "sai:RecurrenceCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6417,7 +6417,7 @@
         }
       ],
       "inScheme": "gs1:ReferencedFileTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6463,7 +6463,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6509,7 +6509,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6555,7 +6555,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6601,7 +6601,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6647,7 +6647,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6693,7 +6693,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6739,7 +6739,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6785,7 +6785,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6831,7 +6831,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6877,7 +6877,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6923,7 +6923,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -6969,7 +6969,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7015,7 +7015,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7061,7 +7061,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7107,7 +7107,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7153,7 +7153,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7199,7 +7199,7 @@
         }
       ],
       "inScheme": "sai:RegistrationCredentialTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7245,7 +7245,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7291,7 +7291,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7337,7 +7337,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7383,7 +7383,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7429,7 +7429,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7475,7 +7475,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7521,7 +7521,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7567,7 +7567,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7613,7 +7613,7 @@
         }
       ],
       "inScheme": "sai:RegistrationMethodCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7659,7 +7659,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7705,7 +7705,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7751,7 +7751,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7797,7 +7797,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7843,7 +7843,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7889,7 +7889,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7935,7 +7935,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -7981,7 +7981,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8027,7 +8027,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8073,7 +8073,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8119,7 +8119,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8165,7 +8165,7 @@
         }
       ],
       "inScheme": "sai:RequiredEquipmentTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8211,7 +8211,7 @@
         }
       ],
       "inScheme": "sai:SafetyInductionModeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8257,7 +8257,7 @@
         }
       ],
       "inScheme": "sai:SafetyInductionModeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8303,7 +8303,7 @@
         }
       ],
       "inScheme": "sai:SafetyInductionModeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8349,7 +8349,7 @@
         }
       ],
       "inScheme": "sai:SafetyInductionModeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8395,7 +8395,7 @@
         }
       ],
       "inScheme": "sai:SiteAccessRoleCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8441,7 +8441,7 @@
         }
       ],
       "inScheme": "sai:SiteAccessRoleCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8487,7 +8487,7 @@
         }
       ],
       "inScheme": "sai:SiteAccessRoleCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8533,7 +8533,7 @@
         }
       ],
       "inScheme": "sai:SiteAccessRoleCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8579,7 +8579,7 @@
         }
       ],
       "inScheme": "sai:SiteAccessRoleCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8625,7 +8625,7 @@
         }
       ],
       "inScheme": "sai:SiteAccessRoleCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8671,7 +8671,7 @@
         }
       ],
       "inScheme": "sai:SiteFacilityTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8717,7 +8717,7 @@
         }
       ],
       "inScheme": "sai:SiteFacilityTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8763,7 +8763,7 @@
         }
       ],
       "inScheme": "sai:SiteFacilityTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8809,7 +8809,7 @@
         }
       ],
       "inScheme": "sai:SiteFacilityTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8855,7 +8855,7 @@
         }
       ],
       "inScheme": "sai:SiteFacilityTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8901,7 +8901,7 @@
         }
       ],
       "inScheme": "sai:SiteFacilityTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8947,7 +8947,7 @@
         }
       ],
       "inScheme": "sai:SiteFacilityTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -8993,7 +8993,7 @@
         }
       ],
       "inScheme": "sai:SiteFacilityTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9039,7 +9039,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9085,7 +9085,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9131,7 +9131,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9177,7 +9177,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9223,7 +9223,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9269,7 +9269,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9315,7 +9315,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9361,7 +9361,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9407,7 +9407,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9453,7 +9453,7 @@
         }
       ],
       "inScheme": "sai:SiteInstructionTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9499,7 +9499,7 @@
         }
       ],
       "inScheme": "sai:TelephoneTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9545,7 +9545,7 @@
         }
       ],
       "inScheme": "sai:TelephoneTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9591,7 +9591,7 @@
         }
       ],
       "inScheme": "sai:TelephoneTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9637,7 +9637,7 @@
         }
       ],
       "inScheme": "sai:UnloadingEquipmentCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9683,7 +9683,7 @@
         }
       ],
       "inScheme": "sai:UnloadingEquipmentCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9729,7 +9729,7 @@
         }
       ],
       "inScheme": "sai:UnloadingEquipmentCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9775,7 +9775,7 @@
         }
       ],
       "inScheme": "sai:UnloadingEquipmentCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9821,7 +9821,7 @@
         }
       ],
       "inScheme": "sai:UnloadingEquipmentCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9867,7 +9867,7 @@
         }
       ],
       "inScheme": "sai:UnloadingEquipmentCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9913,7 +9913,7 @@
         }
       ],
       "inScheme": "sai:UnloadingEquipmentCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -9959,7 +9959,7 @@
         }
       ],
       "inScheme": "sai:UnloadingEquipmentCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10005,7 +10005,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10051,7 +10051,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10097,7 +10097,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10143,7 +10143,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10189,7 +10189,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10235,7 +10235,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10281,7 +10281,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10327,7 +10327,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10373,7 +10373,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10419,7 +10419,7 @@
         }
       ],
       "inScheme": "sai:VehicleTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10462,7 +10462,7 @@
         }
       ],
       "range": "sai:SiteAccessRoleCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10506,7 +10506,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "xsd:duration",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10549,7 +10549,7 @@
         }
       ],
       "range": "sai:VehicleTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10592,7 +10592,7 @@
         }
       ],
       "range": "gs1:Place",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10635,7 +10635,7 @@
         }
       ],
       "range": "sai:GoodsTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10679,7 +10679,7 @@
       ],
       "domain": "sai:AccessTimeWindow",
       "range": "xsd:duration",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10722,7 +10722,7 @@
         }
       ],
       "domain": "sai:SiteAccessInformation",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10766,7 +10766,7 @@
       ],
       "domain": "gs1:Place",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10810,7 +10810,7 @@
       ],
       "domain": "sai:AccessTimeWindow",
       "range": "sai:ClosureReasonCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10854,7 +10854,7 @@
       ],
       "domain": "gs1:ContactPoint",
       "range": "xsd:positiveInteger",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10898,7 +10898,7 @@
       ],
       "domain": "sai:SiteAccessInformation",
       "range": "gs1:Place",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10942,7 +10942,7 @@
       ],
       "domain": "gs1:Place",
       "range": "xsd:string",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -10986,7 +10986,7 @@
       ],
       "domain": "gs1:Place",
       "range": "xsd:string",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11030,7 +11030,7 @@
       ],
       "domain": "sai:HandoverRequirement",
       "range": "sai:HandoverMethodCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11074,7 +11074,7 @@
       ],
       "domain": "sai:HandoverRequirement",
       "range": "gs1:Place",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11118,7 +11118,7 @@
       ],
       "domain": "sai:HandoverRequirement",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11162,7 +11162,7 @@
       ],
       "domain": "sai:SiteAccessInformation",
       "range": "sai:AccessInstruction",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11206,7 +11206,7 @@
       ],
       "domain": "sai:SiteAccessInformation",
       "range": "sai:AccessRestriction",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11250,7 +11250,7 @@
       ],
       "domain": "sai:SiteAccessInformation",
       "range": "sai:AccessTimeWindow",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11294,7 +11294,7 @@
       ],
       "domain": "sai:SiteAccessInformation",
       "range": "sai:HandoverRequirement",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11338,7 +11338,7 @@
       ],
       "domain": "sai:SiteAccessInformation",
       "range": "sai:LocationGuidance",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11382,7 +11382,7 @@
       ],
       "domain": "sai:SiteAccessInformation",
       "range": "sai:RegistrationRequirement",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11426,7 +11426,7 @@
       ],
       "domain": "gs1:Place",
       "range": "sai:SiteFacilityTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11470,7 +11470,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "sai:IdDocumentHandlingCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11514,7 +11514,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "xsd:duration",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11558,7 +11558,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "sai:SafetyInductionModeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11602,7 +11602,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "xsd:anyURI",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11646,7 +11646,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "xsd:duration",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11690,7 +11690,7 @@
       ],
       "domain": "sai:AccessInstruction",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11734,7 +11734,7 @@
       ],
       "domain": "sai:AccessInstruction",
       "range": "sai:SiteInstructionTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11777,7 +11777,7 @@
         }
       ],
       "range": "xsd:boolean",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11821,7 +11821,7 @@
       ],
       "domain": "sai:AccessTimeWindow",
       "range": "xsd:positiveInteger",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11865,7 +11865,7 @@
       ],
       "domain": "sai:LocationGuidance",
       "range": "gs1:PostalAddress",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11909,7 +11909,7 @@
       ],
       "domain": "sai:LocationGuidance",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11953,7 +11953,7 @@
       ],
       "domain": "sai:HandoverRequirement",
       "range": "xsd:positiveInteger",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -11997,7 +11997,7 @@
       ],
       "domain": "sai:AccessTimeWindow",
       "range": "sai:RecurrenceCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12041,7 +12041,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "gs1:ContactPoint",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12085,7 +12085,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "sai:RegistrationMethodCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12129,7 +12129,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "gs1:Place",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12173,7 +12173,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12217,7 +12217,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "xsd:anyURI",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12261,7 +12261,7 @@
       ],
       "domain": "sai:RegistrationRequirement",
       "range": "sai:RegistrationCredentialTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12304,7 +12304,7 @@
         }
       ],
       "range": "sai:RequiredEquipmentTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12348,7 +12348,7 @@
       ],
       "domain": "sai:HandoverRequirement",
       "range": "sai:ProofOfDeliveryCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12392,7 +12392,7 @@
       ],
       "domain": "sai:AccessTimeWindow",
       "range": "xsd:boolean",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12436,7 +12436,7 @@
       ],
       "domain": "sai:AccessRestriction",
       "range": "sai:AccessRestrictionModeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12480,7 +12480,7 @@
       ],
       "domain": "sai:AccessRestriction",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12524,7 +12524,7 @@
       ],
       "domain": "sai:AccessRestriction",
       "range": "sai:AccessRestrictionTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12568,7 +12568,7 @@
       ],
       "domain": "sai:AccessRestriction",
       "range": "gs1:QuantitativeValue",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12612,7 +12612,7 @@
       ],
       "domain": "sai:LocationGuidance",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12656,7 +12656,7 @@
       ],
       "domain": "gs1:Place",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12700,7 +12700,7 @@
       ],
       "domain": "sai:LocationGuidance",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12744,7 +12744,7 @@
       ],
       "domain": "sai:HandoverRequirement",
       "range": "sai:UnloadingEquipmentCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12788,7 +12788,7 @@
       ],
       "domain": "sai:AccessTimeWindow",
       "range": "xsd:duration",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12832,7 +12832,7 @@
       ],
       "domain": "gs1:ContactPoint",
       "range": "sai:TelephoneTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12876,7 +12876,7 @@
       ],
       "domain": "sai:AccessTimeWindow",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12920,7 +12920,7 @@
       ],
       "domain": "sai:AccessTimeWindow",
       "range": "sai:AccessTimeWindowTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -12963,7 +12963,7 @@
         }
       ],
       "range": "xsd:string",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13007,7 +13007,7 @@
       ],
       "domain": "gs1:Place",
       "range": "xsd:string",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13051,7 +13051,7 @@
       ],
       "domain": "gs1:ContactPoint",
       "range": "sai:ContactUseCaseCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13093,7 +13093,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13140,7 +13140,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13187,7 +13187,7 @@
         "gs1:siteAccessInstructions",
         "gs1:siteAccessRequirements"
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13230,7 +13230,7 @@
         }
       ],
       "subClassOf": "skos:Concept",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13272,7 +13272,7 @@
           "@language": "it"
         }
       ],
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13318,7 +13318,7 @@
         }
       ],
       "inScheme": "sai:SiteVisualTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13364,7 +13364,7 @@
         }
       ],
       "inScheme": "sai:SiteVisualTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13410,7 +13410,7 @@
         }
       ],
       "inScheme": "sai:SiteVisualTypeCodeScheme",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13454,7 +13454,7 @@
       ],
       "domain": "sai:LocationGuidance",
       "range": "sai:RouteStep",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13498,7 +13498,7 @@
       ],
       "domain": "sai:RouteStep",
       "range": "xsd:positiveInteger",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13542,7 +13542,7 @@
       ],
       "domain": "sai:RouteStep",
       "range": "rdfs:Literal",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13586,7 +13586,7 @@
       ],
       "domain": "sai:RouteStep",
       "range": "sai:SiteVisual",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13630,7 +13630,7 @@
       ],
       "domain": "sai:SiteVisual",
       "range": "sai:SiteVisualTypeCode",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     },
     {
@@ -13674,7 +13674,7 @@
       ],
       "domain": "sai:SiteVisual",
       "range": "xsd:anyURI",
-      "isDefinedBy": "https://ref.gs1.ch/voc/site-access/",
+      "isDefinedBy": "https://ref.gs1.ch/voc/sai/",
       "termStatus": "unstable"
     }
   ]

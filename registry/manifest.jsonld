@@ -1,6 +1,6 @@
 {
   "$schema": "manifest.schema.json",
-  "generatedAt": "2026-12-02T12:41:25.935Z",
+  "generatedAt": "2026-12-02T12:41:57.710Z",
   "domains": [
     {
       "slug": "bearing",
@@ -791,7 +791,7 @@
           "label": "JSON-LD @context",
           "version": "0.0.0",
           "status": "staging",
-          "publishedAt": "2026-12-02T12:40:32Z",
+          "publishedAt": "2026-12-02T12:41:26Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/ontologies/gs1-site-access-context.jsonld"
         },
         {
@@ -801,7 +801,7 @@
           "label": "Sai vocabulary (JSON-LD, staging)",
           "version": "0.0.0",
           "status": "staging",
-          "publishedAt": "2026-12-02T12:40:32Z",
+          "publishedAt": "2026-12-02T12:41:26Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/vocabularies/gs1-site-access-vocabulary.jsonld"
         },
         {
@@ -811,7 +811,7 @@
           "label": "Sai vocabulary (Turtle, staging)",
           "version": "0.0.0",
           "status": "staging",
-          "publishedAt": "2026-12-02T12:40:32Z",
+          "publishedAt": "2026-12-02T12:41:26Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/ttl/gs1-site-access-delivery-ready-shapes.ttl"
         },
         {
@@ -821,7 +821,7 @@
           "label": "Sai vocabulary (Turtle, staging)",
           "version": "0.0.0",
           "status": "staging",
-          "publishedAt": "2026-12-02T12:40:32Z",
+          "publishedAt": "2026-12-02T12:41:26Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/ttl/gs1-site-access-shapes.ttl"
         },
         {
@@ -831,7 +831,7 @@
           "label": "Sai vocabulary (Turtle, staging)",
           "version": "0.0.0",
           "status": "staging",
-          "publishedAt": "2026-12-02T12:40:32Z",
+          "publishedAt": "2026-12-02T12:41:26Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/ttl/gs1-site-access.ttl"
         },
         {

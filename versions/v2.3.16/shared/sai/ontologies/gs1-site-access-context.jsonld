@@ -5,7 +5,7 @@
       "@version": 1.1,
       "@protected": true,
       "gs1": "https://ref.gs1.org/voc/",
-      "sai": "https://ref.gs1.org/sai/",
+      "sai": "https://ref.gs1.ch/voc/site-access/",
       "schema": "http://schema.org/",
       "xsd": "http://www.w3.org/2001/XMLSchema#",
       "skos": "http://www.w3.org/2004/02/skos/core#",
@@ -502,6 +502,38 @@
       },
       "glnExtension": {
         "@id": "sai:glnExtension"
+      },
+      "RouteStep": "sai:RouteStep",
+      "SiteVisual": "sai:SiteVisual",
+      "hasRouteStep": {
+        "@id": "sai:hasRouteStep",
+        "@type": "@id"
+      },
+      "stepSequence": {
+        "@id": "sai:stepSequence",
+        "@type": "xsd:positiveInteger"
+      },
+      "stepDescription": {
+        "@id": "sai:stepDescription",
+        "@container": "@language"
+      },
+      "hasSiteVisual": {
+        "@id": "sai:hasSiteVisual",
+        "@type": "@id"
+      },
+      "siteVisualType": {
+        "@id": "sai:siteVisualType",
+        "@type": "@vocab",
+        "@context": {
+          "PICTURE": "sai:SiteVisualTypeCode-PICTURE",
+          "MAP": "sai:SiteVisualTypeCode-MAP",
+          "PLAN": "sai:SiteVisualTypeCode-PLAN",
+          "@protected": true
+        }
+      },
+      "siteVisualUrl": {
+        "@id": "sai:siteVisualUrl",
+        "@type": "xsd:anyURI"
       }
     }
   ]

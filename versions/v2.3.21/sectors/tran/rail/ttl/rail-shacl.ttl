@@ -1,0 +1,664 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+
+@prefix epcis:  <https://ref.gs1.org/epcis/> .
+@prefix gs1:    <https://ref.gs1.org/voc/> .
+@prefix schema: <https://schema.org/> .
+@prefix disco:  <https://ref.gs1.ch/voc/disco/> .
+@prefix rail:   <https://ref.gs1.ch/voc/rail/> .
+@prefix railsh: <https://ref.gs1.ch/voc/rail/shacl#> .
+@prefix discosh: <https://ref.gs1.ch/voc/disco/shacl#> .
+
+# =============================================================================
+#  GS1 Switzerland - RAIL SHACL  (validates DISCO rules AND RAIL rules)
+#  Validates EPCIS 2.0 events (JSON-LD, @context rail-context.jsonld).
+#
+#  Part A  = all DISCO rules (rule ids DISCO-xx-nn; identical to disco-shacl.ttl)
+#  Part B  = the RAIL rules (rule ids RAIL-xx-nn)
+#  The file is self-contained: load THIS file alone (not together with
+#  disco-shacl.ttl). Both parts are listed in RailRules.xlsx.
+#
+#  Builds on the standard EPCIS SHACL (owl:imports below). Rules only ADD
+#  constraints, they never relax those of the base file.
+#
+#  Severity convention:  MUST / MUST NOT -> sh:Violation
+#                        SHOULD          -> sh:Warning
+#                        CAN             -> no constraint
+#
+#  CONTEXTS: terms and namespaces verified against rail-context.jsonld,
+#   disco-context.jsonld and epcis-context.jsonld (state of 2026-12-03):
+#   - epcis: https://ref.gs1.org/epcis/ , gs1: https://ref.gs1.org/voc/ ,
+#     schema: https://schema.org/ , disco: https://ref.gs1.ch/voc/disco/ ,
+#     rail: https://ref.gs1.ch/voc/rail/
+#   - eventID is an @id alias (the event node IRI is the eventID),
+#     eventTime is xsd:dateTimeStamp, schemaVersion is owl:versionInfo
+#   - sensorReport.type is epcis:measurementType; disco:sectorType;
+#     rail:europeanTrackLocation, rail:leftValue, rail:rightValue ...
+#   - NOTE: rail-context defines no term "geo": a "geo" key is dropped in RDF
+#   Tested together with the real standard EPCIS SHACL (pyshacl, test copy: base NodeShapes
+#   carrying sh:path read as property shapes). The base SHACL itself reports violations on the
+#   valid Rail/Disco examples (not caused by these files; SHACL can only add rules, not relax them):
+#     - epcis:BizTransactionShape / BizTransactionMandatoryShape: bizTransactionList entries are
+#       blank nodes (gs1:bizTransaction literal) in the examples, base expects IRIs; TransactionEvents
+#       without bizTransactionList.
+#     - epcis:ReadPointShape: readPoint is a structured object (blank node), base expects an IRI.
+#     - epcis:SensorReportShape: sensorElement with empty sensorReport [] (base: minCount 1).
+# =============================================================================
+
+<https://ref.gs1.ch/voc/rail/shacl>
+    a owl:Ontology ;
+    owl:imports <https://ref.gs1.org/standards/epcis/epcis-shacl.ttl> ;
+    dct:title "GS1 Switzerland RAIL SHACL"@en , "GS1 Switzerland RAIL SHACL"@de ;
+    dct:description "SHACL constraints (DISCO and RAIL rules) for EPCIS 2.0 events using the RAIL JSON-LD context."@en ,
+                    "SHACL-Regeln (DISCO und RAIL) für EPCIS-2.0-Events mit dem RAIL-JSON-LD-Context."@de ;
+    sh:declare
+        [ sh:prefix "epcis"  ; sh:namespace "https://ref.gs1.org/epcis/"^^xsd:anyURI ] ,
+        [ sh:prefix "cbv"    ; sh:namespace "https://ref.gs1.org/cbv/"^^xsd:anyURI ] ,
+        [ sh:prefix "gs1"    ; sh:namespace "https://ref.gs1.org/voc/"^^xsd:anyURI ] ,
+        [ sh:prefix "schema" ; sh:namespace "https://schema.org/"^^xsd:anyURI ] ,
+        [ sh:prefix "disco"  ; sh:namespace "https://ref.gs1.ch/voc/disco/"^^xsd:anyURI ] ,
+        [ sh:prefix "rail"   ; sh:namespace "https://ref.gs1.ch/voc/rail/"^^xsd:anyURI ] ,
+        [ sh:prefix "rdf"    ; sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI ] ,
+        [ sh:prefix "xsd"    ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+
+# #############################################################################
+#  PART A  -  DISCO RULES
+# #############################################################################
+
+# =============================================================================
+#  A.1 DISCO: EVENT CORE AND IDENTIFIERS
+# =============================================================================
+
+discosh:EventCoreShape
+    a sh:NodeShape ;
+    rdfs:label "Event core (all EPCIS events)"@en , "Event-Kern (alle EPCIS-Events)"@de ;
+    sh:targetClass epcis:ObjectEvent , epcis:AggregationEvent , epcis:TransactionEvent ,
+                   epcis:TransformationEvent , epcis:AssociationEvent ;
+    sh:targetSubjectsOf epcis:eventTime ;
+
+    # DISCO-EV-01  eventTime: exactly one, xsd:dateTime incl. time zone designator
+    sh:property [
+        sh:path epcis:eventTime ;
+        sh:name "DISCO-EV-01" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:dateTimeStamp ] ) ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ;
+        sh:message "[DISCO-EV-01] eventTime must be present exactly once, as xsd:dateTime including a time zone designator (Z or +hh:mm)."@en ,
+                   "[DISCO-EV-01] eventTime muss genau einmal vorhanden sein, als xsd:dateTime inkl. Zeitzone (Z oder +hh:mm)."@de ;
+    ] ;
+
+    # DISCO-EV-02  eventTimeZoneOffset: exactly one, format +hh:mm / -hh:mm
+    sh:property [
+        sh:path epcis:eventTimeZoneOffset ;
+        sh:name "DISCO-EV-02" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[+-](0[0-9]|1[0-4]):[0-5][0-9]$" ;
+        sh:message "[DISCO-EV-02] eventTimeZoneOffset must be present exactly once, format +hh:mm or -hh:mm (max. +/-14:00)."@en ,
+                   "[DISCO-EV-02] eventTimeZoneOffset muss genau einmal vorhanden sein, Format +hh:mm oder -hh:mm (max. +/-14:00)."@de ;
+    ] ;
+
+    # DISCO-ID-02  GTIN (AI 01): 14 digits + valid check digit
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-ID-02" ;
+        sh:message "[DISCO-ID-02] GTIN <{?id}> must have 14 digits and a valid GS1 check digit."@en ,
+                   "[DISCO-ID-02] GTIN <{?id}> muss 14 Ziffern und eine gültige GS1-Prüfziffer haben."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE {
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                FILTER ( REGEX(STR(?id), "^https://[^/ ]+/01/[^/?# ]*") )
+                BIND ( REPLACE(STR(?id), "^https://[^/ ]+/01/([^/?# ]*).*$", "$1") AS ?v )
+                BIND ( IF( REGEX(?v, "^[0-9]{14}$"),
+                          3*xsd:integer(SUBSTR(?v,1,1))  + xsd:integer(SUBSTR(?v,2,1))
+                        + 3*xsd:integer(SUBSTR(?v,3,1))  + xsd:integer(SUBSTR(?v,4,1))
+                        + 3*xsd:integer(SUBSTR(?v,5,1))  + xsd:integer(SUBSTR(?v,6,1))
+                        + 3*xsd:integer(SUBSTR(?v,7,1))  + xsd:integer(SUBSTR(?v,8,1))
+                        + 3*xsd:integer(SUBSTR(?v,9,1))  + xsd:integer(SUBSTR(?v,10,1))
+                        + 3*xsd:integer(SUBSTR(?v,11,1)) + xsd:integer(SUBSTR(?v,12,1))
+                        + 3*xsd:integer(SUBSTR(?v,13,1)) + xsd:integer(SUBSTR(?v,14,1)),
+                          -1 ) AS ?total )
+                BIND ( ( ?total >= 0 && ?total = 10 * FLOOR(?total / 10) ) AS ?ok )
+                FILTER ( !?ok )
+            }
+        """ ;
+    ] ;
+
+    # DISCO-ID-03  GLN (AI 414): 13 digits + valid check digit
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-ID-03" ;
+        sh:message "[DISCO-ID-03] GLN <{?id}> must have 13 digits and a valid GS1 check digit."@en ,
+                   "[DISCO-ID-03] GLN <{?id}> muss 13 Ziffern und eine gültige GS1-Prüfziffer haben."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE {
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                FILTER ( REGEX(STR(?id), "^https://[^/ ]+/414/[^/?# ]*") )
+                BIND ( REPLACE(STR(?id), "^https://[^/ ]+/414/([^/?# ]*).*$", "$1") AS ?v )
+                BIND ( IF( REGEX(?v, "^[0-9]{13}$"),
+                          xsd:integer(SUBSTR(?v,1,1))  + 3*xsd:integer(SUBSTR(?v,2,1))
+                        + xsd:integer(SUBSTR(?v,3,1))  + 3*xsd:integer(SUBSTR(?v,4,1))
+                        + xsd:integer(SUBSTR(?v,5,1))  + 3*xsd:integer(SUBSTR(?v,6,1))
+                        + xsd:integer(SUBSTR(?v,7,1))  + 3*xsd:integer(SUBSTR(?v,8,1))
+                        + xsd:integer(SUBSTR(?v,9,1))  + 3*xsd:integer(SUBSTR(?v,10,1))
+                        + xsd:integer(SUBSTR(?v,11,1)) + 3*xsd:integer(SUBSTR(?v,12,1))
+                        + xsd:integer(SUBSTR(?v,13,1)),
+                          -1 ) AS ?total )
+                BIND ( ( ?total >= 0 && ?total = 10 * FLOOR(?total / 10) ) AS ?ok )
+                FILTER ( !?ok )
+            }
+        """ ;
+    ] ;
+
+    # DISCO-ID-04  GIAI (AI 8004): GS1 Company Prefix (4+ digits) + individual asset id, max. 30 characters
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-ID-04" ;
+        sh:message "[DISCO-ID-04] GIAI <{?id}> must start with a GS1 Company Prefix (digits) and be at most 30 characters long."@en ,
+                   "[DISCO-ID-04] GIAI <{?id}> muss mit einem GS1-Basisnummer-Präfix (Ziffern) beginnen und darf höchstens 30 Zeichen lang sein."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE {
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                FILTER ( REGEX(STR(?id), "^https://[^/ ]+/8004/[^/?# ]*") )
+                BIND ( REPLACE(STR(?id), "^https://[^/ ]+/8004/([^/?# ]*).*$", "$1") AS ?v )
+                FILTER ( !REGEX(?v, "^[0-9]{4}[0-9A-Za-z%._!*'(),:;=+<>&-]{1,26}$") )
+            }
+        """ ;
+    ] .
+
+
+# =============================================================================
+#  A.2 DISCO: BUSINESS TRANSACTIONS
+# =============================================================================
+
+discosh:BizTransactionShape
+    a sh:NodeShape ;
+    rdfs:label "bizTransactionList entry"@en , "Eintrag in bizTransactionList"@de ;
+    sh:targetObjectsOf epcis:bizTransactionList ;
+
+    # DISCO-BT-01  an entry names its transaction: as id (EPCIS "bizTransaction") or as gs1:bizTransaction
+    sh:property [
+        sh:path gs1:bizTransaction ;
+        sh:name "DISCO-BT-01" ;
+        sh:maxCount 1 ;
+        sh:pattern "^(https?://[^ ]+|urn:[^ ]+|ni:[^ ]+)$" ;
+        sh:message "[DISCO-BT-01] gs1:bizTransaction must be an absolute URI/URN without blanks (at most once)."@en ,
+                   "[DISCO-BT-01] gs1:bizTransaction muss ein absoluter URI/URN ohne Leerzeichen sein (höchstens einmal)."@de ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-BT-01" ;
+        sh:message "[DISCO-BT-01] Each bizTransactionList entry needs the transaction id (bizTransaction as id) or a gs1:bizTransaction."@en ,
+                   "[DISCO-BT-01] Jeder bizTransactionList-Eintrag braucht die Transaktions-Id (bizTransaction als id) oder ein gs1:bizTransaction."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                FILTER ( isBlank($this) )
+                FILTER NOT EXISTS { $this gs1:bizTransaction ?b }
+            }
+        """ ;
+    ] .
+
+
+# =============================================================================
+#  A.3 DISCO: MASTER DATA  (gs1:masterDataAvailableFor)
+# =============================================================================
+
+discosh:MasterDataShape
+    a sh:NodeShape ;
+    rdfs:label "Master data available for an event identifier"@en ,
+               "Stammdaten zu einem Event-Identifikator"@de ;
+    sh:targetObjectsOf gs1:masterDataAvailableFor ;
+
+    # DISCO-MD-01  id must be present (= the node is an IRI)
+    sh:nodeKind sh:IRI ;
+    sh:message "[DISCO-MD-01] masterDataAvailableFor[].id must be present and be a URI."@en ,
+               "[DISCO-MD-01] masterDataAvailableFor[].id muss vorhanden und ein URI sein."@de ;
+
+    # DISCO-MD-03  only static master data: no sensor / measurement data
+    sh:property [
+        sh:path epcis:sensorElementList ;
+        sh:name "DISCO-MD-03" ;
+        sh:maxCount 0 ;
+        sh:message "[DISCO-MD-03] masterDataAvailableFor must only contain static master data (no sensorElementList / measurement data)."@en ,
+                   "[DISCO-MD-03] masterDataAvailableFor darf nur statische Stammdaten enthalten (keine sensorElementList / Messdaten)."@de ;
+    ] ;
+    sh:property [
+        sh:path epcis:eventTime ;
+        sh:name "DISCO-MD-03" ;
+        sh:maxCount 0 ;
+        sh:message "[DISCO-MD-03] masterDataAvailableFor must not contain event data (eventTime)."@en ,
+                   "[DISCO-MD-03] masterDataAvailableFor darf keine Eventdaten (eventTime) enthalten."@de ;
+    ] ;
+
+    # DISCO-MD-02  only identifiers referenced in the same event may carry master data
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-MD-02" ;
+        sh:message "[DISCO-MD-02] masterDataAvailableFor id <{$this}> is not referenced in event {?ev} (epcList, parentID, childEPCs, input/outputEPCList, quantity elements, readPoint, bizLocation)."@en ,
+                   "[DISCO-MD-02] masterDataAvailableFor-id <{$this}> wird im Event {?ev} nicht referenziert (epcList, parentID, childEPCs, input/outputEPCList, Mengenelemente, readPoint, bizLocation)."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this ?ev
+            WHERE {
+                ?ev gs1:masterDataAvailableFor $this .
+                FILTER NOT EXISTS {
+                    ?ev ( epcis:epcList | epcis:parentID | epcis:childEPCs | epcis:inputEPCList | epcis:outputEPCList
+                        | epcis:readPoint | epcis:bizLocation
+                        | ( ( epcis:quantityList | epcis:childQuantityList | epcis:inputQuantityList | epcis:outputQuantityList ) / epcis:epcClass ) ) $this .
+                }
+            }
+        """ ;
+    ] .
+
+
+# #############################################################################
+#  PART B  -  RAIL RULES
+# #############################################################################
+
+# =============================================================================
+#  B.1 RAIL: DOCUMENT
+# =============================================================================
+
+railsh:DocumentShape
+    a sh:NodeShape ;
+    rdfs:label "EPCIS document"@en , "EPCIS-Dokument"@de ;
+    sh:targetClass epcis:EPCISDocument ;
+
+    # RAIL-DOC-01  EPCIS 2.0 (the @context itself is only visible in the JSON, not in RDF)
+    sh:property [
+        sh:path owl:versionInfo ;
+        sh:name "RAIL-DOC-01" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^2[.]0([.][0-9]+)?$" ;
+        sh:message "[RAIL-DOC-01] The document must declare schemaVersion 2.0 (EPCIS 2.0 JSON-LD)."@en ,
+                   "[RAIL-DOC-01] Das Dokument muss schemaVersion 2.0 deklarieren (EPCIS 2.0 JSON-LD)."@de ;
+    ] .
+
+
+# =============================================================================
+#  B.2 RAIL: EVENTS (all types)
+# =============================================================================
+
+railsh:EventShape
+    a sh:NodeShape ;
+    rdfs:label "Rail event rules (all event types)"@en , "Rail-Eventregeln (alle Eventtypen)"@de ;
+    sh:targetClass epcis:ObjectEvent , epcis:AggregationEvent , epcis:TransactionEvent ,
+                   epcis:TransformationEvent , epcis:AssociationEvent ;
+    sh:targetSubjectsOf epcis:eventTime ;
+
+    # RAIL-EV-01  persistentDisposition MUST NOT be used
+    sh:property [
+        sh:path epcis:persistentDisposition ;
+        sh:name "RAIL-EV-01" ;
+        sh:maxCount 0 ;
+        sh:message "[RAIL-EV-01] persistentDisposition must not be used."@en ,
+                   "[RAIL-EV-01] persistentDisposition darf nicht verwendet werden."@de ;
+    ] ;
+
+    # RAIL-EV-02  ILMD must not be used if it pertains to more than one object / unique ID
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-EV-02" ;
+        sh:message "[RAIL-EV-02] ILMD must not be used because the event references {?n} different identifiers."@en ,
+                   "[RAIL-EV-02] ILMD darf nicht verwendet werden, weil das Event {?n} verschiedene Identifikatoren referenziert."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this (COUNT(DISTINCT ?id) AS ?n)
+            WHERE {
+                $this epcis:ilmd ?ilmd .
+                $this ( epcis:epcList | epcis:parentID | epcis:childEPCs | epcis:inputEPCList | epcis:outputEPCList ) ?id .
+            }
+            GROUP BY $this
+            HAVING ( COUNT(DISTINCT ?id) > 1 )
+        """ ;
+    ] ;
+
+    # RAIL-LC-02  the beginning-of-life ObjectEvent MUST describe the object (masterDataAvailableFor)
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-LC-02" ;
+        sh:message "[RAIL-LC-02] This ObjectEvent is the first event for <{?id}> (beginning of life) but has no gs1:masterDataAvailableFor describing it."@en ,
+                   "[RAIL-LC-02] Dieses ObjectEvent ist das erste Event für <{?id}> (Beginning of Life), enthält aber kein gs1:masterDataAvailableFor, das es beschreibt."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE {
+                $this a epcis:ObjectEvent ;
+                      epcis:eventTime ?t ;
+                      epcis:epcList ?id .
+                FILTER NOT EXISTS {
+                    ?other epcis:eventTime ?ot ;
+                           ( epcis:epcList | epcis:parentID | epcis:childEPCs ) ?id .
+                    FILTER ( xsd:dateTime(STR(?ot)) < xsd:dateTime(STR(?t)) )
+                }
+                FILTER NOT EXISTS { $this gs1:masterDataAvailableFor ?md . FILTER ( ?md = ?id ) }
+            }
+        """ ;
+    ] .
+
+
+# -----------------------------------------------------------------------------
+#  Recommendations (SHOULD) on events - separate shape so that sh:Warning is
+#  honoured by every SHACL engine (severity is set on the shape).
+# -----------------------------------------------------------------------------
+railsh:EventAdviceShape
+    a sh:NodeShape ;
+    rdfs:label "Rail event recommendations (SHOULD)"@en , "Rail-Event-Empfehlungen (SHOULD)"@de ;
+    sh:severity sh:Warning ;
+    sh:targetClass epcis:ObjectEvent , epcis:AggregationEvent , epcis:TransactionEvent ,
+                   epcis:TransformationEvent , epcis:AssociationEvent ;
+    sh:targetSubjectsOf epcis:eventTime ;
+
+    # RAIL-LC-01  each object SHOULD start with a beginning-of-life ObjectEvent
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-LC-01" ;
+        sh:message "[RAIL-LC-01] No ObjectEvent (beginning of life) found for <{?id}> at or before this event."@en ,
+                   "[RAIL-LC-01] Kein ObjectEvent (Beginning of Life) für <{?id}> zum oder vor diesem Event gefunden."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE {
+                $this epcis:eventTime ?t .
+                $this ( epcis:epcList | epcis:parentID | epcis:childEPCs ) ?id .
+                FILTER NOT EXISTS {
+                    ?bol a epcis:ObjectEvent ;
+                         epcis:eventTime ?bt ;
+                         ( epcis:epcList | epcis:parentID | epcis:childEPCs ) ?id .
+                    FILTER ( xsd:dateTime(STR(?bt)) <= xsd:dateTime(STR(?t)) )
+                }
+            }
+        """ ;
+    ] ;
+
+    # RAIL-VOC-01  attributes SHOULD come from GS1 WebVocabulary / schema.org (or the approved rail/disco vocabularies)
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-VOC-01" ;
+        sh:message "[RAIL-VOC-01] Attribute <{?p}> is not from EPCIS/CBV, GS1 WebVocabulary, schema.org, disco or rail. Prefer standard vocabulary; define custom attributes only if no standard term exists."@en ,
+                   "[RAIL-VOC-01] Attribut <{?p}> stammt nicht aus EPCIS/CBV, GS1 WebVocabulary, schema.org, disco oder rail. Standard-Vokabular bevorzugen; eigene Attribute nur, wenn kein Standardbegriff existiert."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this ?p
+            WHERE {
+                $this ?p ?o .
+                FILTER ( ?p != rdf:type )
+                FILTER ( !REGEX(STR(?p), "^(https://ref[.]gs1[.]org/(epcis|cbv|voc)/|https://gs1[.]org/voc/|https://schema[.]org/|https://ref[.]gs1[.]ch/voc/(disco|rail)/|http://www[.]w3[.]org/)") )
+            }
+        """ ;
+    ] .
+
+# RAIL-VOC-02  software version: schema:softwareVersion MUST be used
+railsh:SoftwareVersionShape
+    a sh:NodeShape ;
+    rdfs:label "Software version vocabulary"@en , "Vokabular für Softwareversion"@de ;
+    sh:targetSubjectsOf schema:softwareVersion ,
+                        rail:softwareVersion , disco:softwareVersion , gs1:softwareVersion , epcis:softwareVersion ;
+    sh:property [
+        sh:path schema:softwareVersion ;
+        sh:name "RAIL-VOC-02" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:Literal ;
+        sh:message "[RAIL-VOC-02] The software version must be given once as schema:softwareVersion (literal); no alternative property."@en ,
+                   "[RAIL-VOC-02] Die Softwareversion muss einmal als schema:softwareVersion (Literal) angegeben werden; keine alternative Property."@de ;
+    ] .
+
+
+# =============================================================================
+#  B.3 RAIL: EVENT TYPES
+# =============================================================================
+
+# RAIL-ET-01  ObjectEvent = default / fallback event type            -> no constraint
+# RAIL-ET-05  TransactionEvent = CAN, no current use case            -> no constraint
+
+railsh:AggregationEventShape
+    a sh:NodeShape ;
+    rdfs:label "AggregationEvent"@en , "AggregationEvent"@de ;
+    sh:targetClass epcis:AggregationEvent ;
+
+    # RAIL-ET-02  exactly 1 parent and at least 1 child
+    sh:property [
+        sh:path epcis:parentID ;
+        sh:name "RAIL-ET-02" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "[RAIL-ET-02] AggregationEvent requires exactly 1 parent (parentID)."@en ,
+                   "[RAIL-ET-02] AggregationEvent verlangt genau 1 Parent (parentID)."@de ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-ET-02" ;
+        sh:message "[RAIL-ET-02] AggregationEvent requires at least 1 child (childEPCs or childQuantityList)."@en ,
+                   "[RAIL-ET-02] AggregationEvent verlangt mindestens 1 Child (childEPCs oder childQuantityList)."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE { FILTER NOT EXISTS { $this ( epcis:childEPCs | epcis:childQuantityList ) ?c } }
+        """ ;
+    ] .
+
+railsh:AssociationEventShape
+    a sh:NodeShape ;
+    rdfs:label "AssociationEvent"@en , "AssociationEvent"@de ;
+    sh:targetClass epcis:AssociationEvent ;
+
+    # RAIL-ET-03  exactly 1 parent, at least 1 child, reversible (action ADD / DELETE)
+    sh:property [
+        sh:path epcis:parentID ;
+        sh:name "RAIL-ET-03" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "[RAIL-ET-03] AssociationEvent requires exactly 1 parent (parentID)."@en ,
+                   "[RAIL-ET-03] AssociationEvent verlangt genau 1 Parent (parentID)."@de ;
+    ] ;
+    sh:property [
+        sh:path epcis:action ;
+        sh:name "RAIL-ET-03" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "(ADD|DELETE)$" ;
+        sh:message "[RAIL-ET-03] AssociationEvent must be reversible: action must be ADD or DELETE."@en ,
+                   "[RAIL-ET-03] AssociationEvent muss umkehrbar sein: action muss ADD oder DELETE sein."@de ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-ET-03" ;
+        sh:message "[RAIL-ET-03] AssociationEvent requires at least 1 child (childEPCs or childQuantityList)."@en ,
+                   "[RAIL-ET-03] AssociationEvent verlangt mindestens 1 Child (childEPCs oder childQuantityList)."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE { FILTER NOT EXISTS { $this ( epcis:childEPCs | epcis:childQuantityList ) ?c } }
+        """ ;
+    ] .
+
+railsh:TransformationEventShape
+    a sh:NodeShape ;
+    rdfs:label "TransformationEvent"@en , "TransformationEvent"@de ;
+    sh:targetClass epcis:TransformationEvent ;
+
+    # RAIL-ET-04  irreversible transformation: inputs and outputs present and different
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-ET-04" ;
+        sh:message "[RAIL-ET-04] TransformationEvent needs input and output identifiers (inputEPCList/inputQuantityList and outputEPCList/outputQuantityList)."@en ,
+                   "[RAIL-ET-04] TransformationEvent braucht Input- und Output-Identifikatoren (inputEPCList/inputQuantityList und outputEPCList/outputQuantityList)."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                FILTER ( NOT EXISTS { $this ( epcis:inputEPCList | epcis:inputQuantityList ) ?i }
+                      || NOT EXISTS { $this ( epcis:outputEPCList | epcis:outputQuantityList ) ?o } )
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-ET-04" ;
+        sh:message "[RAIL-ET-04] TransformationEvent: input and output identifier <{?id}> are identical; use another event type (e.g. ObjectEvent)."@en ,
+                   "[RAIL-ET-04] TransformationEvent: Input- und Output-Identifikator <{?id}> sind identisch; anderen Eventtyp verwenden (z.B. ObjectEvent)."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE { $this epcis:inputEPCList ?id ; epcis:outputEPCList ?id . }
+        """ ;
+    ] .
+
+
+# =============================================================================
+#  B.4 RAIL: READ POINT
+# =============================================================================
+
+railsh:ReadPointShape
+    a sh:NodeShape ;
+    rdfs:label "readPoint"@en , "readPoint"@de ;
+    sh:targetObjectsOf epcis:readPoint ;
+
+    # RAIL-RP-06  a readPoint id identifies exactly one place (globally unique id -> one location)
+    sh:property [
+        sh:path rail:europeanTrackLocation ;
+        sh:name "RAIL-RP-06" ;
+        sh:severity sh:Warning ;
+        sh:maxCount 1 ;
+        sh:message "[RAIL-RP-06] A readPoint id should identify exactly one place: the same id has several europeanTrackLocation values (a Geo URI shared by several tracks is not unique)."@en ,
+                   "[RAIL-RP-06] Eine readPoint-id sollte genau einen Ort identifizieren: dieselbe id hat mehrere europeanTrackLocation-Werte (ein Geo-URI, den mehrere Gleise teilen, ist nicht eindeutig)."@de ;
+    ] ;
+
+    # RAIL-RP-03  Geo URI (RFC 5870): geo:lat,lon[,alt] within valid ranges
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-RP-03" ;
+        sh:message "[RAIL-RP-03] Geo URI <{$this}> is invalid: expected geo:<lat>,<lon> in decimal degrees (lat -90..90, lon -180..180)."@en ,
+                   "[RAIL-RP-03] Geo-URI <{$this}> ist ungültig: erwartet geo:<Breite>,<Länge> in Dezimalgrad (Breite -90..90, Länge -180..180)."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                FILTER ( isIRI($this) && REGEX(STR($this), "^geo:") )
+                FILTER ( !REGEX(STR($this), "^geo:-?([0-8]?[0-9]([.][0-9]+)?|90([.]0+)?),-?((1[0-7][0-9]|[0-9]{1,2})([.][0-9]+)?|180([.]0+)?)(,-?[0-9]+([.][0-9]+)?)?(;[^ ]*)?$") )
+            }
+        """ ;
+    ] .
+
+railsh:ReadPointAdviceShape
+    a sh:NodeShape ;
+    rdfs:label "readPoint recommendations (SHOULD)"@en , "readPoint-Empfehlungen (SHOULD)"@de ;
+    sh:severity sh:Warning ;
+    sh:targetObjectsOf epcis:readPoint ;
+
+    # RAIL-RP-02  readPoint.id SHOULD be GLN/SGLN; CAN be a Geo URI
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-RP-02" ;
+        sh:message "[RAIL-RP-02] readPoint id <{$this}> should be a GLN/SGLN (Digital Link .../414/... or urn:epc:id:sgln:...); a Geo URI (geo:lat,lon) is allowed."@en ,
+                   "[RAIL-RP-02] readPoint-id <{$this}> sollte GLN/SGLN sein (Digital Link .../414/... oder urn:epc:id:sgln:...); ein Geo-URI (geo:lat,lon) ist erlaubt."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                FILTER ( isIRI($this) )
+                FILTER ( !REGEX(STR($this), "^geo:") )
+                FILTER ( !REGEX(STR($this), "^https://[^/ ]+/414/[0-9]{13}(/254/[^/?# ]+)?([?#].*)?$") )
+                FILTER ( !REGEX(STR($this), "^urn:epc:id:sgln:") )
+            }
+        """ ;
+    ] .
+
+# =============================================================================
+#  B.5 RAIL: LOCATION AND STATE
+# =============================================================================
+# bizLocation  = CAN, only if the post-event location is reliably known     -> no constraint
+# disposition  = CAN, only if the post-event state is reliably known        -> no constraint
+# persistentDisposition = MUST NOT                                          -> RAIL-EV-01
+
+
+# =============================================================================
+#  B.6 RAIL: SENSOR DATA
+# =============================================================================
+
+railsh:SensorMetadataShape
+    a sh:NodeShape ;
+    rdfs:label "sensorMetadata"@en , "sensorMetadata"@de ;
+    sh:targetObjectsOf epcis:sensorMetadata ;
+
+    # RAIL-SN-01  measurement timestamp SHOULD be provided
+    sh:property [
+        sh:path epcis:time ;
+        sh:name "RAIL-SN-01" ;
+        sh:severity sh:Warning ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:dateTimeStamp ] ) ;
+        sh:message "[RAIL-SN-01] sensorMetadata.time (measurement timestamp) should be provided once as xsd:dateTime."@en ,
+                   "[RAIL-SN-01] sensorMetadata.time (Messzeitpunkt) sollte einmal als xsd:dateTime angegeben werden."@de ;
+    ] ;
+
+    # RAIL-SN-02  device identifier SHOULD be provided
+    sh:property [
+        sh:path epcis:deviceID ;
+        sh:name "RAIL-SN-02" ;
+        sh:severity sh:Warning ;
+        sh:minCount 1 ;
+        sh:message "[RAIL-SN-02] sensorMetadata.deviceID (device identifier) should be provided."@en ,
+                   "[RAIL-SN-02] sensorMetadata.deviceID (Geräte-Identifikator) sollte angegeben werden."@de ;
+    ] .
+
+railsh:SensorReportShape
+    a sh:NodeShape ;
+    rdfs:label "sensorReport"@en , "sensorReport"@de ;
+    sh:targetObjectsOf epcis:sensorReport ;
+
+    # RAIL-SN-03  report type SHOULD be provided
+    sh:property [
+        sh:path epcis:measurementType ;
+        sh:name "RAIL-SN-03" ;
+        sh:severity sh:Warning ;
+        sh:minCount 1 ;
+        sh:message "[RAIL-SN-03] sensorReport.type should be provided."@en ,
+                   "[RAIL-SN-03] sensorReport.type sollte angegeben werden."@de ;
+    ] ;
+
+    # RAIL-SN-04  a report MUST carry a measurement value (standard value types or the rail axle values)
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-SN-04" ;
+        sh:message "[RAIL-SN-04] sensorReport has no measurement value (value, stringValue, booleanValue, hexBinaryValue, uriValue, minValue, maxValue, meanValue, sDev, percRank, percValue or a rail: value such as leftValue/rightValue).."@en ,
+                   "[RAIL-SN-04] sensorReport enthält keinen Messwert (value, stringValue, booleanValue, hexBinaryValue, uriValue, minValue, maxValue, meanValue, sDev, percRank, percValue oder ein rail:-Wert wie leftValue/rightValue).."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                FILTER NOT EXISTS {
+                    $this ?p ?v .
+                    FILTER ( ?p IN ( epcis:value, epcis:stringValue, epcis:booleanValue, epcis:hexBinaryValue, epcis:uriValue,
+                                     epcis:minValue, epcis:maxValue, epcis:meanValue, epcis:sDev, epcis:percRank, epcis:percValue )
+                             || STRSTARTS(STR(?p), "https://ref.gs1.ch/voc/rail/") )
+                }
+            }
+        """ ;
+    ] ;
+
+    # RAIL-SN-10  a numeric value MUST have a unit of measure (directly, or through the referenced type vocabulary)
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "RAIL-SN-10" ;
+        sh:message "[RAIL-SN-10] sensorReport has a value but neither uom nor a type that defines the unit."@en ,
+                   "[RAIL-SN-10] sensorReport hat einen value, aber weder uom noch einen type, der die Einheit festlegt."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this epcis:value ?v .
+                FILTER NOT EXISTS { $this epcis:uom ?u }
+                FILTER NOT EXISTS { $this epcis:measurementType ?t }
+            }
+        """ ;
+    ] .

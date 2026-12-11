@@ -1,6 +1,6 @@
 {
   "$schema": "manifest.schema.json",
-  "generatedAt": "2026-12-11T10:17:46.277Z",
+  "generatedAt": "2026-12-11T10:18:20.984Z",
   "domains": [
     {
       "slug": "bearing",
@@ -254,7 +254,7 @@
           "label": "JSON-LD @context",
           "version": "2.8",
           "status": "staging",
-          "publishedAt": "2026-12-07T15:16:23+01:00",
+          "publishedAt": "2026-12-11T10:17:46Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/disco/ontologies/disco-context.jsonld"
         },
         {
@@ -264,7 +264,7 @@
           "label": "Disco vocabulary (JSON-LD, staging)",
           "version": "2.8",
           "status": "staging",
-          "publishedAt": "2026-12-07T15:16:23+01:00",
+          "publishedAt": "2026-12-11T10:17:46Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/disco/vocabularies/gs1DiscoVoc.jsonld"
         },
         {
@@ -274,7 +274,7 @@
           "label": "Disco vocabulary (Turtle, staging)",
           "version": "2.8",
           "status": "staging",
-          "publishedAt": "2026-12-07T15:16:23+01:00",
+          "publishedAt": "2026-12-11T10:17:46Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/disco/ttl/disco-shacl.ttl"
         },
         {
@@ -465,6 +465,16 @@
           "status": "staging",
           "publishedAt": "2026-12-07T10:11:29Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/sectors/tran/rail/ttl/gs1RailVoc.ttl"
+        },
+        {
+          "url": "https://ref.gs1.ch/voc/rail/staging/rail-shacl.ttl",
+          "mediaType": "text/turtle",
+          "kind": "vocabulary",
+          "label": "Rail vocabulary (Turtle, staging)",
+          "version": "2.8",
+          "status": "staging",
+          "publishedAt": "2026-12-07T10:11:29Z",
+          "source": "https://gs1-switzerland.github.io/WebOntology/stage/sectors/tran/rail/ttl/rail-shacl.ttl"
         },
         {
           "url": "https://ref.gs1.ch/voc/rail/staging/Rail-EPCIS-SHACL-Generic.json",

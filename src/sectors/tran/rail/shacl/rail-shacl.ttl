@@ -1,3 +1,5 @@
+
+
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix owl:    <http://www.w3.org/2002/07/owl#> .
@@ -112,7 +114,7 @@ discosh:EventCoreShape
         sh:select """
             SELECT $this ?id
             WHERE {
-                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList |epcis:childQuantityList|epcis:inputQuantityList|epcis:outputQuantityList) ?id .
                 FILTER ( REGEX(STR(?id), "^https://[^/ ]+/01/[^/?# ]*") )
                 BIND ( REPLACE(STR(?id), "^https://[^/ ]+/01/([^/?# ]*).*$", "$1") AS ?v )
                 BIND ( IF( REGEX(?v, "^[0-9]{14}$"),
@@ -131,6 +133,7 @@ discosh:EventCoreShape
     ] ;
 
     # DISCO-ID-03  GLN (AI 414): 13 digits + valid check digit
+    # REVIEW NOTE: Not onyl AI 414, also other GLN AIs possible
     sh:sparql [
         a sh:SPARQLConstraint ;
         sh:name "DISCO-ID-03" ;
@@ -140,7 +143,7 @@ discosh:EventCoreShape
         sh:select """
             SELECT $this ?id
             WHERE {
-                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList |epcis:childQuantityList|epcis:inputQuantityList|epcis:outputQuantityList) ?id .
                 FILTER ( REGEX(STR(?id), "^https://[^/ ]+/414/[^/?# ]*") )
                 BIND ( REPLACE(STR(?id), "^https://[^/ ]+/414/([^/?# ]*).*$", "$1") AS ?v )
                 BIND ( IF( REGEX(?v, "^[0-9]{13}$"),
@@ -168,7 +171,7 @@ discosh:EventCoreShape
         sh:select """
             SELECT $this ?id
             WHERE {
-                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList |epcis:childQuantityList|epcis:inputQuantityList|epcis:outputQuantityList) ?id .
                 FILTER ( REGEX(STR(?id), "^https://[^/ ]+/8004/[^/?# ]*") )
                 BIND ( REPLACE(STR(?id), "^https://[^/ ]+/8004/([^/?# ]*).*$", "$1") AS ?v )
                 FILTER ( !REGEX(?v, "^[0-9]{4}[0-9A-Za-z%._!*'(),:;=+<>&-]{1,26}$") )
@@ -325,30 +328,7 @@ railsh:EventShape
         """ ;
     ] ;
 
-    # RAIL-LC-02  the beginning-of-life ObjectEvent MUST describe the object (masterDataAvailableFor)
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:name "RAIL-LC-02" ;
-        sh:message "[RAIL-LC-02] This ObjectEvent is the first event for <{?id}> (beginning of life) but has no gs1:masterDataAvailableFor describing it."@en ,
-                   "[RAIL-LC-02] Dieses ObjectEvent ist das erste Event für <{?id}> (Beginning of Life), enthält aber kein gs1:masterDataAvailableFor, das es beschreibt."@de ;
-        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
-        sh:select """
-            SELECT $this ?id
-            WHERE {
-                $this a epcis:ObjectEvent ;
-                      epcis:eventTime ?t ;
-                      epcis:epcList ?id .
-                FILTER NOT EXISTS {
-                    ?other epcis:eventTime ?ot ;
-                           ( epcis:epcList | epcis:parentID | epcis:childEPCs ) ?id .
-                    FILTER ( xsd:dateTime(STR(?ot)) < xsd:dateTime(STR(?t)) )
-                }
-                FILTER NOT EXISTS { $this gs1:masterDataAvailableFor ?md . FILTER ( ?md = ?id ) }
-            }
-        """ ;
-    ] .
-
-
+   
 # -----------------------------------------------------------------------------
 #  Recommendations (SHOULD) on events - separate shape so that sh:Warning is
 #  honoured by every SHACL engine (severity is set on the shape).
@@ -361,63 +341,9 @@ railsh:EventAdviceShape
                    epcis:TransformationEvent , epcis:AssociationEvent ;
     sh:targetSubjectsOf epcis:eventTime ;
 
-    # RAIL-LC-01  each object SHOULD start with a beginning-of-life ObjectEvent
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:name "RAIL-LC-01" ;
-        sh:message "[RAIL-LC-01] No ObjectEvent (beginning of life) found for <{?id}> at or before this event."@en ,
-                   "[RAIL-LC-01] Kein ObjectEvent (Beginning of Life) für <{?id}> zum oder vor diesem Event gefunden."@de ;
-        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
-        sh:select """
-            SELECT $this ?id
-            WHERE {
-                $this epcis:eventTime ?t .
-                $this ( epcis:epcList | epcis:parentID | epcis:childEPCs ) ?id .
-                FILTER NOT EXISTS {
-                    ?bol a epcis:ObjectEvent ;
-                         epcis:eventTime ?bt ;
-                         ( epcis:epcList | epcis:parentID | epcis:childEPCs ) ?id .
-                    FILTER ( xsd:dateTime(STR(?bt)) <= xsd:dateTime(STR(?t)) )
-                }
-            }
-        """ ;
-    ] ;
-
-    # RAIL-VOC-01  attributes SHOULD come from GS1 WebVocabulary / schema.org (or the approved rail/disco vocabularies)
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:name "RAIL-VOC-01" ;
-        sh:message "[RAIL-VOC-01] Attribute <{?p}> is not from EPCIS/CBV, GS1 WebVocabulary, schema.org, disco or rail. Prefer standard vocabulary; define custom attributes only if no standard term exists."@en ,
-                   "[RAIL-VOC-01] Attribut <{?p}> stammt nicht aus EPCIS/CBV, GS1 WebVocabulary, schema.org, disco oder rail. Standard-Vokabular bevorzugen; eigene Attribute nur, wenn kein Standardbegriff existiert."@de ;
-        sh:prefixes <https://ref.gs1.ch/voc/rail/shacl> ;
-        sh:select """
-            SELECT $this ?p
-            WHERE {
-                $this ?p ?o .
-                FILTER ( ?p != rdf:type )
-                FILTER ( !REGEX(STR(?p), "^(https://ref[.]gs1[.]org/(epcis|cbv|voc)/|https://gs1[.]org/voc/|https://schema[.]org/|https://ref[.]gs1[.]ch/voc/(disco|rail)/|http://www[.]w3[.]org/)") )
-            }
-        """ ;
-    ] .
-
-# RAIL-VOC-02  software version: schema:softwareVersion MUST be used
-railsh:SoftwareVersionShape
-    a sh:NodeShape ;
-    rdfs:label "Software version vocabulary"@en , "Vokabular für Softwareversion"@de ;
-    sh:targetSubjectsOf schema:softwareVersion ,
-                        rail:softwareVersion , disco:softwareVersion , gs1:softwareVersion , epcis:softwareVersion ;
-    sh:property [
-        sh:path schema:softwareVersion ;
-        sh:name "RAIL-VOC-02" ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-        sh:nodeKind sh:Literal ;
-        sh:message "[RAIL-VOC-02] The software version must be given once as schema:softwareVersion (literal); no alternative property."@en ,
-                   "[RAIL-VOC-02] Die Softwareversion muss einmal als schema:softwareVersion (Literal) angegeben werden; keine alternative Property."@de ;
-    ] .
-
 
 # =============================================================================
-#  B.3 RAIL: EVENT TYPES
+#  B.3 RAIL: EVENT TYPES -> not absolutely necessary: Already in EPCIS SHACL. But we can keep it
 # =============================================================================
 
 # RAIL-ET-01  ObjectEvent = default / fallback event type            -> no constraint
@@ -523,16 +449,7 @@ railsh:ReadPointShape
     rdfs:label "readPoint"@en , "readPoint"@de ;
     sh:targetObjectsOf epcis:readPoint ;
 
-    # RAIL-RP-06  a readPoint id identifies exactly one place (globally unique id -> one location)
-    sh:property [
-        sh:path rail:europeanTrackLocation ;
-        sh:name "RAIL-RP-06" ;
-        sh:severity sh:Warning ;
-        sh:maxCount 1 ;
-        sh:message "[RAIL-RP-06] A readPoint id should identify exactly one place: the same id has several europeanTrackLocation values (a Geo URI shared by several tracks is not unique)."@en ,
-                   "[RAIL-RP-06] Eine readPoint-id sollte genau einen Ort identifizieren: dieselbe id hat mehrere europeanTrackLocation-Werte (ein Geo-URI, den mehrere Gleise teilen, ist nicht eindeutig)."@de ;
-    ] ;
-
+    
     # RAIL-RP-03  Geo URI (RFC 5870): geo:lat,lon[,alt] within valid ranges
     sh:sparql [
         a sh:SPARQLConstraint ;

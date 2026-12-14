@@ -1,6 +1,6 @@
 {
   "$schema": "manifest.schema.json",
-  "generatedAt": "2026-12-11T10:20:45.250Z",
+  "generatedAt": "2026-12-14T08:47:26.446Z",
   "domains": [
     {
       "slug": "bearing",
@@ -14,7 +14,7 @@
           "mediaType": "application/ld+json",
           "kind": "ontology",
           "label": "Bearing ontology",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "current",
           "publishedAt": "2026-10-06T06:18:33Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/manu/bearing/ontologies/bearingOntology.jsonld"
@@ -24,7 +24,7 @@
           "mediaType": "application/ld+json",
           "kind": "vocabulary",
           "label": "Bearing vocabulary (JSON-LD)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "current",
           "publishedAt": "2026-10-06T06:18:33Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/manu/bearing/vocabularies/gs1BearingVoc.jsonld"
@@ -34,7 +34,7 @@
           "mediaType": "application/octet-stream",
           "kind": "shacl",
           "label": "SHACL shapes (empty Page)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "current",
           "publishedAt": "2026-10-06T06:18:33Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/manu/bearing/shacl/emptyPage.txt"
@@ -44,7 +44,7 @@
           "mediaType": "application/ld+json",
           "kind": "ontology",
           "label": "Bearing ontology",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "staging",
           "publishedAt": "2026-10-06T06:08:41Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/sectors/manu/bearing/ontologies/bearingOntology.jsonld"
@@ -54,7 +54,7 @@
           "mediaType": "application/ld+json",
           "kind": "vocabulary",
           "label": "Bearing vocabulary (JSON-LD, staging)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "staging",
           "publishedAt": "2026-10-06T06:08:41Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/sectors/manu/bearing/vocabularies/gs1BearingVoc.jsonld"
@@ -64,7 +64,7 @@
           "mediaType": "application/octet-stream",
           "kind": "shacl",
           "label": "SHACL shapes (empty Page)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "staging",
           "publishedAt": "2026-10-06T06:08:41Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/sectors/manu/bearing/shacl/emptyPage.txt"
@@ -76,7 +76,7 @@
           "label": "Bearing ontology",
           "version": "v2.3.21",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.177Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/manu/bearing/ontologies/bearingOntology.jsonld"
         },
         {
@@ -86,7 +86,7 @@
           "label": "Bearing vocabulary (JSON-LD, v2.3.21)",
           "version": "v2.3.21",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.177Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/manu/bearing/vocabularies/gs1BearingVoc.jsonld"
         },
         {
@@ -96,7 +96,7 @@
           "label": "SHACL shapes (empty Page)",
           "version": "v2.3.21",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.177Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/manu/bearing/shacl/emptyPage.txt"
         },
         {
@@ -234,7 +234,7 @@
           "label": "JSON-LD @context",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-11-16T07:27:31Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/shared/disco/ontologies/disco-context.jsonld"
         },
         {
@@ -244,7 +244,7 @@
           "label": "Disco vocabulary (JSON-LD)",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-11-16T07:27:31Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/shared/disco/vocabularies/gs1DiscoVoc.jsonld"
         },
         {
@@ -254,7 +254,7 @@
           "label": "Disco vocabulary (Turtle)",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-11-16T07:27:31Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/shared/disco/ttl/disco-shacl.ttl"
         },
         {
@@ -294,7 +294,7 @@
           "label": "JSON-LD @context",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.188Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/shared/disco/ontologies/disco-context.jsonld"
         },
         {
@@ -304,7 +304,7 @@
           "label": "Disco vocabulary (JSON-LD, v2.3.21)",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.188Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/shared/disco/vocabularies/gs1DiscoVoc.jsonld"
         },
         {
@@ -314,7 +314,7 @@
           "label": "Disco vocabulary (Turtle, v2.3.21)",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.188Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/shared/disco/ttl/disco-shacl.ttl"
         },
         {
@@ -413,7 +413,7 @@
           "label": "JSON-LD @context",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-12-07T12:13:16Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/tran/rail/ontologies/rail-context.jsonld"
         },
         {
@@ -423,7 +423,7 @@
           "label": "Rail vocabulary (JSON-LD)",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-12-07T12:13:16Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/tran/rail/vocabularies/gs1RailVoc.jsonld"
         },
         {
@@ -433,7 +433,7 @@
           "label": "Rail vocabulary (Turtle)",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-12-07T12:13:16Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/tran/rail/ttl/gs1RailVoc.ttl"
         },
         {
@@ -443,7 +443,7 @@
           "label": "Rail vocabulary (Turtle)",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-12-07T12:13:16Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/tran/rail/ttl/rail-shacl.ttl"
         },
         {
@@ -453,7 +453,7 @@
           "label": "SHACL shapes (Rail EPCIS SHACL Generic)",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-12-07T12:13:16Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/tran/rail/shacl/Rail-EPCIS-SHACL-Generic.json"
         },
         {
@@ -463,7 +463,7 @@
           "label": "SHACL shapes (Rail SHACL)",
           "version": "2.8",
           "status": "current",
-          "publishedAt": "2026-12-07T12:13:16Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/sectors/tran/rail/shacl/Rail-SHACL.json"
         },
         {
@@ -527,13 +527,23 @@
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/sectors/tran/rail/shacl/Rail-SHACL.json"
         },
         {
+          "url": "https://ref.gs1.ch/voc/rail/staging/rail-shacl.ttl",
+          "mediaType": "text/turtle",
+          "kind": "shacl",
+          "label": "SHACL shapes (rail shacl)",
+          "version": "2.8",
+          "status": "staging",
+          "publishedAt": "2026-12-11T10:18:21Z",
+          "source": "https://gs1-switzerland.github.io/WebOntology/stage/sectors/tran/rail/shacl/rail-shacl.ttl"
+        },
+        {
           "url": "https://ref.gs1.ch/voc/rail/versions/v2.3.21/rail-context.jsonld",
           "mediaType": "application/ld+json",
           "kind": "context",
           "label": "JSON-LD @context",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.183Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/tran/rail/ontologies/rail-context.jsonld"
         },
         {
@@ -543,7 +553,7 @@
           "label": "Rail vocabulary (JSON-LD, v2.3.21)",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.183Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/tran/rail/vocabularies/gs1RailVoc.jsonld"
         },
         {
@@ -553,7 +563,7 @@
           "label": "Rail vocabulary (Turtle, v2.3.21)",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.183Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/tran/rail/ttl/gs1RailVoc.ttl"
         },
         {
@@ -563,7 +573,7 @@
           "label": "Rail vocabulary (Turtle, v2.3.21)",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.183Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/tran/rail/ttl/rail-shacl.ttl"
         },
         {
@@ -573,7 +583,7 @@
           "label": "SHACL shapes (Rail EPCIS SHACL Generic)",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.183Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/tran/rail/shacl/Rail-EPCIS-SHACL-Generic.json"
         },
         {
@@ -583,7 +593,7 @@
           "label": "SHACL shapes (Rail SHACL)",
           "version": "2.8",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.183Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/sectors/tran/rail/shacl/Rail-SHACL.json"
         },
         {
@@ -799,7 +809,7 @@
           "mediaType": "application/ld+json",
           "kind": "context",
           "label": "JSON-LD @context",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "current",
           "publishedAt": "2026-12-02T12:45:05Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/shared/sai/ontologies/gs1-site-access-context.jsonld"
@@ -809,7 +819,7 @@
           "mediaType": "application/ld+json",
           "kind": "vocabulary",
           "label": "Sai vocabulary (JSON-LD)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "current",
           "publishedAt": "2026-12-02T12:45:05Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/shared/sai/vocabularies/gs1-site-access-vocabulary.jsonld"
@@ -819,7 +829,7 @@
           "mediaType": "text/turtle",
           "kind": "vocabulary",
           "label": "Sai vocabulary (Turtle)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "current",
           "publishedAt": "2026-12-02T12:45:05Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/shared/sai/ttl/gs1-site-access-delivery-ready-shapes.ttl"
@@ -829,7 +839,7 @@
           "mediaType": "text/turtle",
           "kind": "vocabulary",
           "label": "Sai vocabulary (Turtle)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "current",
           "publishedAt": "2026-12-02T12:45:05Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/shared/sai/ttl/gs1-site-access-shapes.ttl"
@@ -839,7 +849,7 @@
           "mediaType": "text/turtle",
           "kind": "vocabulary",
           "label": "Sai vocabulary (Turtle)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "current",
           "publishedAt": "2026-12-02T12:45:05Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/current/shared/sai/ttl/gs1-site-access.ttl"
@@ -849,7 +859,7 @@
           "mediaType": "application/ld+json",
           "kind": "context",
           "label": "JSON-LD @context",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "staging",
           "publishedAt": "2026-12-02T12:41:57Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/ontologies/gs1-site-access-context.jsonld"
@@ -859,7 +869,7 @@
           "mediaType": "application/ld+json",
           "kind": "vocabulary",
           "label": "Sai vocabulary (JSON-LD, staging)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "staging",
           "publishedAt": "2026-12-02T12:41:57Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/vocabularies/gs1-site-access-vocabulary.jsonld"
@@ -869,7 +879,7 @@
           "mediaType": "text/turtle",
           "kind": "vocabulary",
           "label": "Sai vocabulary (Turtle, staging)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "staging",
           "publishedAt": "2026-12-02T12:41:57Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/ttl/gs1-site-access-delivery-ready-shapes.ttl"
@@ -879,7 +889,7 @@
           "mediaType": "text/turtle",
           "kind": "vocabulary",
           "label": "Sai vocabulary (Turtle, staging)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "staging",
           "publishedAt": "2026-12-02T12:41:57Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/ttl/gs1-site-access-shapes.ttl"
@@ -889,7 +899,7 @@
           "mediaType": "text/turtle",
           "kind": "vocabulary",
           "label": "Sai vocabulary (Turtle, staging)",
-          "version": "v2.3.21",
+          "version": "0.0.0",
           "status": "staging",
           "publishedAt": "2026-12-02T12:41:57Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/stage/shared/sai/ttl/gs1-site-access.ttl"
@@ -901,7 +911,7 @@
           "label": "JSON-LD @context",
           "version": "v2.3.21",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.197Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/shared/sai/ontologies/gs1-site-access-context.jsonld"
         },
         {
@@ -911,7 +921,7 @@
           "label": "Sai vocabulary (JSON-LD, v2.3.21)",
           "version": "v2.3.21",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.197Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/shared/sai/vocabularies/gs1-site-access-vocabulary.jsonld"
         },
         {
@@ -921,7 +931,7 @@
           "label": "Sai vocabulary (Turtle, v2.3.21)",
           "version": "v2.3.21",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.197Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/shared/sai/ttl/gs1-site-access-delivery-ready-shapes.ttl"
         },
         {
@@ -931,7 +941,7 @@
           "label": "Sai vocabulary (Turtle, v2.3.21)",
           "version": "v2.3.21",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.197Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/shared/sai/ttl/gs1-site-access-shapes.ttl"
         },
         {
@@ -941,7 +951,7 @@
           "label": "Sai vocabulary (Turtle, v2.3.21)",
           "version": "v2.3.21",
           "status": "deprecated",
-          "publishedAt": "2026-12-11T10:20:45.197Z",
+          "publishedAt": "2026-12-11T10:20:45Z",
           "source": "https://gs1-switzerland.github.io/WebOntology/versions/v2.3.21/shared/sai/ttl/gs1-site-access.ttl"
         },
         {

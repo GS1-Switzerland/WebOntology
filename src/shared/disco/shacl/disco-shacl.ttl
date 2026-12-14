@@ -1,0 +1,248 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix dct:    <http://purl.org/dc/terms/> .
+
+@prefix epcis:  <https://ref.gs1.org/epcis/> .
+@prefix gs1:    <https://ref.gs1.org/voc/> .
+@prefix schema: <https://schema.org/> .
+@prefix disco:  <https://ref.gs1.ch/voc/disco/> .
+@prefix discosh: <https://ref.gs1.ch/voc/disco/shacl#> .
+
+# =============================================================================
+#  GS1 Switzerland - DISCO SHACL
+#  Contains ONLY the DISCO rules (rule ids DISCO-xx-nn, see RailRules.xlsx).
+#  The RAIL rules are in rail-shacl.ttl, which contains these DISCO rules as well
+#  and therefore validates both (load only ONE of the two files).
+#
+#  Builds on the standard EPCIS SHACL (owl:imports below). Rules only ADD
+#  constraints, they never relax those of the base file.
+#
+#  Severity convention:  MUST / MUST NOT -> sh:Violation
+#                        SHOULD          -> sh:Warning
+#                        CAN             -> no constraint
+#
+#  CONTEXTS: terms and namespaces verified against rail-context.jsonld,
+#   disco-context.jsonld and epcis-context.jsonld (state of 2026-12-03):
+#   - epcis: https://ref.gs1.org/epcis/ , gs1: https://ref.gs1.org/voc/ ,
+#     schema: https://schema.org/ , disco: https://ref.gs1.ch/voc/disco/ ,
+#     rail: https://ref.gs1.ch/voc/rail/
+#   - eventID is an @id alias (the event node IRI is the eventID),
+#     eventTime is xsd:dateTimeStamp, schemaVersion is owl:versionInfo
+#   Tested together with the real standard EPCIS SHACL (pyshacl, test copy: base NodeShapes
+#   carrying sh:path read as property shapes). The base SHACL itself reports violations on the
+#   valid Rail/Disco examples (not caused by these files; SHACL can only add rules, not relax them):
+#     - epcis:BizTransactionShape / BizTransactionMandatoryShape: bizTransactionList entries are
+#       blank nodes (gs1:bizTransaction literal) in the examples, base expects IRIs; TransactionEvents
+#       without bizTransactionList.
+#     - epcis:ReadPointShape: readPoint is a structured object (blank node), base expects an IRI.
+#     - epcis:SensorReportShape: sensorElement with empty sensorReport [] (base: minCount 1).
+# =============================================================================
+
+<https://ref.gs1.ch/voc/disco/shacl>
+    a owl:Ontology ;
+    owl:imports <https://ref.gs1.org/standards/epcis/epcis-shacl.ttl> ;
+    dct:title "GS1 Switzerland DISCO SHACL"@en , "GS1 Switzerland DISCO SHACL"@de ;
+    dct:description "SHACL constraints for EPCIS 2.0 events using the DISCO JSON-LD context."@en ,
+                    "SHACL-Regeln für EPCIS-2.0-Events mit dem DISCO-JSON-LD-Context."@de ;
+    sh:declare
+        [ sh:prefix "epcis"  ; sh:namespace "https://ref.gs1.org/epcis/"^^xsd:anyURI ] ,
+        [ sh:prefix "gs1"    ; sh:namespace "https://ref.gs1.org/voc/"^^xsd:anyURI ] ,
+        [ sh:prefix "schema" ; sh:namespace "https://schema.org/"^^xsd:anyURI ] ,
+        [ sh:prefix "disco"  ; sh:namespace "https://ref.gs1.ch/voc/disco/"^^xsd:anyURI ] ,
+        [ sh:prefix "xsd"    ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+
+# =============================================================================
+#  1. EVENT CORE AND IDENTIFIERS
+# =============================================================================
+
+discosh:EventCoreShape
+    a sh:NodeShape ;
+    rdfs:label "Event core (all EPCIS events)"@en , "Event-Kern (alle EPCIS-Events)"@de ;
+    sh:targetClass epcis:ObjectEvent , epcis:AggregationEvent , epcis:TransactionEvent ,
+                   epcis:TransformationEvent , epcis:AssociationEvent ;
+    sh:targetSubjectsOf epcis:eventTime ;
+
+    # DISCO-EV-01  eventTime: exactly one, xsd:dateTime incl. time zone designator
+    sh:property [
+        sh:path epcis:eventTime ;
+        sh:name "DISCO-EV-01" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:dateTimeStamp ] ) ;
+        sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ;
+        sh:message "[DISCO-EV-01] eventTime must be present exactly once, as xsd:dateTime including a time zone designator (Z or +hh:mm)."@en ,
+                   "[DISCO-EV-01] eventTime muss genau einmal vorhanden sein, als xsd:dateTime inkl. Zeitzone (Z oder +hh:mm)."@de ;
+    ] ;
+
+    # DISCO-EV-02  eventTimeZoneOffset: exactly one, format +hh:mm / -hh:mm
+    sh:property [
+        sh:path epcis:eventTimeZoneOffset ;
+        sh:name "DISCO-EV-02" ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:pattern "^[+-](0[0-9]|1[0-4]):[0-5][0-9]$" ;
+        sh:message "[DISCO-EV-02] eventTimeZoneOffset must be present exactly once, format +hh:mm or -hh:mm (max. +/-14:00)."@en ,
+                   "[DISCO-EV-02] eventTimeZoneOffset muss genau einmal vorhanden sein, Format +hh:mm oder -hh:mm (max. +/-14:00)."@de ;
+    ] ;
+
+    # DISCO-ID-02  GTIN (AI 01): 14 digits + valid check digit
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-ID-02" ;
+        sh:message "[DISCO-ID-02] GTIN <{?id}> must have 14 digits and a valid GS1 check digit."@en ,
+                   "[DISCO-ID-02] GTIN <{?id}> muss 14 Ziffern und eine gültige GS1-Prüfziffer haben."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/disco/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE {
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                FILTER ( REGEX(STR(?id), "^https://[^/ ]+/01/[^/?# ]*") )
+                BIND ( REPLACE(STR(?id), "^https://[^/ ]+/01/([^/?# ]*).*$", "$1") AS ?v )
+                BIND ( IF( REGEX(?v, "^[0-9]{14}$"),
+                          3*xsd:integer(SUBSTR(?v,1,1))  + xsd:integer(SUBSTR(?v,2,1))
+                        + 3*xsd:integer(SUBSTR(?v,3,1))  + xsd:integer(SUBSTR(?v,4,1))
+                        + 3*xsd:integer(SUBSTR(?v,5,1))  + xsd:integer(SUBSTR(?v,6,1))
+                        + 3*xsd:integer(SUBSTR(?v,7,1))  + xsd:integer(SUBSTR(?v,8,1))
+                        + 3*xsd:integer(SUBSTR(?v,9,1))  + xsd:integer(SUBSTR(?v,10,1))
+                        + 3*xsd:integer(SUBSTR(?v,11,1)) + xsd:integer(SUBSTR(?v,12,1))
+                        + 3*xsd:integer(SUBSTR(?v,13,1)) + xsd:integer(SUBSTR(?v,14,1)),
+                          -1 ) AS ?total )
+                BIND ( ( ?total >= 0 && ?total = 10 * FLOOR(?total / 10) ) AS ?ok )
+                FILTER ( !?ok )
+            }
+        """ ;
+    ] ;
+
+    # DISCO-ID-03  GLN (AI 414): 13 digits + valid check digit
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-ID-03" ;
+        sh:message "[DISCO-ID-03] GLN <{?id}> must have 13 digits and a valid GS1 check digit."@en ,
+                   "[DISCO-ID-03] GLN <{?id}> muss 13 Ziffern und eine gültige GS1-Prüfziffer haben."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/disco/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE {
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                FILTER ( REGEX(STR(?id), "^https://[^/ ]+/414/[^/?# ]*") )
+                BIND ( REPLACE(STR(?id), "^https://[^/ ]+/414/([^/?# ]*).*$", "$1") AS ?v )
+                BIND ( IF( REGEX(?v, "^[0-9]{13}$"),
+                          xsd:integer(SUBSTR(?v,1,1))  + 3*xsd:integer(SUBSTR(?v,2,1))
+                        + xsd:integer(SUBSTR(?v,3,1))  + 3*xsd:integer(SUBSTR(?v,4,1))
+                        + xsd:integer(SUBSTR(?v,5,1))  + 3*xsd:integer(SUBSTR(?v,6,1))
+                        + xsd:integer(SUBSTR(?v,7,1))  + 3*xsd:integer(SUBSTR(?v,8,1))
+                        + xsd:integer(SUBSTR(?v,9,1))  + 3*xsd:integer(SUBSTR(?v,10,1))
+                        + xsd:integer(SUBSTR(?v,11,1)) + 3*xsd:integer(SUBSTR(?v,12,1))
+                        + xsd:integer(SUBSTR(?v,13,1)),
+                          -1 ) AS ?total )
+                BIND ( ( ?total >= 0 && ?total = 10 * FLOOR(?total / 10) ) AS ?ok )
+                FILTER ( !?ok )
+            }
+        """ ;
+    ] ;
+
+    # DISCO-ID-04  GIAI (AI 8004): GS1 Company Prefix (4+ digits) + individual asset id, max. 30 characters
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-ID-04" ;
+        sh:message "[DISCO-ID-04] GIAI <{?id}> must start with a GS1 Company Prefix (digits) and be at most 30 characters long."@en ,
+                   "[DISCO-ID-04] GIAI <{?id}> muss mit einem GS1-Basisnummer-Präfix (Ziffern) beginnen und darf höchstens 30 Zeichen lang sein."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/disco/shacl> ;
+        sh:select """
+            SELECT $this ?id
+            WHERE {
+                $this (epcis:epcList|epcis:parentID|epcis:childEPCs|epcis:inputEPCList|epcis:outputEPCList) ?id .
+                FILTER ( REGEX(STR(?id), "^https://[^/ ]+/8004/[^/?# ]*") )
+                BIND ( REPLACE(STR(?id), "^https://[^/ ]+/8004/([^/?# ]*).*$", "$1") AS ?v )
+                FILTER ( !REGEX(?v, "^[0-9]{4}[0-9A-Za-z%._!*'(),:;=+<>&-]{1,26}$") )
+            }
+        """ ;
+    ] .
+
+
+# =============================================================================
+#  2. BUSINESS TRANSACTIONS
+# =============================================================================
+
+discosh:BizTransactionShape
+    a sh:NodeShape ;
+    rdfs:label "bizTransactionList entry"@en , "Eintrag in bizTransactionList"@de ;
+    sh:targetObjectsOf epcis:bizTransactionList ;
+
+    # DISCO-BT-01  an entry names its transaction: as id (EPCIS "bizTransaction") or as gs1:bizTransaction
+    sh:property [
+        sh:path gs1:bizTransaction ;
+        sh:name "DISCO-BT-01" ;
+        sh:maxCount 1 ;
+        sh:pattern "^(https?://[^ ]+|urn:[^ ]+|ni:[^ ]+)$" ;
+        sh:message "[DISCO-BT-01] gs1:bizTransaction must be an absolute URI/URN without blanks (at most once)."@en ,
+                   "[DISCO-BT-01] gs1:bizTransaction muss ein absoluter URI/URN ohne Leerzeichen sein (höchstens einmal)."@de ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-BT-01" ;
+        sh:message "[DISCO-BT-01] Each bizTransactionList entry needs the transaction id (bizTransaction as id) or a gs1:bizTransaction."@en ,
+                   "[DISCO-BT-01] Jeder bizTransactionList-Eintrag braucht die Transaktions-Id (bizTransaction als id) oder ein gs1:bizTransaction."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/disco/shacl> ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                FILTER ( isBlank($this) )
+                FILTER NOT EXISTS { $this gs1:bizTransaction ?b }
+            }
+        """ ;
+    ] .
+
+
+# =============================================================================
+#  3. MASTER DATA  (gs1:masterDataAvailableFor)
+# =============================================================================
+
+discosh:MasterDataShape
+    a sh:NodeShape ;
+    rdfs:label "Master data available for an event identifier"@en ,
+               "Stammdaten zu einem Event-Identifikator"@de ;
+    sh:targetObjectsOf gs1:masterDataAvailableFor ;
+
+    # DISCO-MD-01  id must be present (= the node is an IRI)
+    sh:nodeKind sh:IRI ;
+    sh:message "[DISCO-MD-01] masterDataAvailableFor[].id must be present and be a URI."@en ,
+               "[DISCO-MD-01] masterDataAvailableFor[].id muss vorhanden und ein URI sein."@de ;
+
+    # DISCO-MD-03  only static master data: no sensor / measurement data
+    sh:property [
+        sh:path epcis:sensorElementList ;
+        sh:name "DISCO-MD-03" ;
+        sh:maxCount 0 ;
+        sh:message "[DISCO-MD-03] masterDataAvailableFor must only contain static master data (no sensorElementList / measurement data)."@en ,
+                   "[DISCO-MD-03] masterDataAvailableFor darf nur statische Stammdaten enthalten (keine sensorElementList / Messdaten)."@de ;
+    ] ;
+    sh:property [
+        sh:path epcis:eventTime ;
+        sh:name "DISCO-MD-03" ;
+        sh:maxCount 0 ;
+        sh:message "[DISCO-MD-03] masterDataAvailableFor must not contain event data (eventTime)."@en ,
+                   "[DISCO-MD-03] masterDataAvailableFor darf keine Eventdaten (eventTime) enthalten."@de ;
+    ] ;
+
+    # DISCO-MD-02  only identifiers referenced in the same event may carry master data
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:name "DISCO-MD-02" ;
+        sh:message "[DISCO-MD-02] masterDataAvailableFor id <{$this}> is not referenced in event {?ev} (epcList, parentID, childEPCs, input/outputEPCList, quantity elements, readPoint, bizLocation)."@en ,
+                   "[DISCO-MD-02] masterDataAvailableFor-id <{$this}> wird im Event {?ev} nicht referenziert (epcList, parentID, childEPCs, input/outputEPCList, Mengenelemente, readPoint, bizLocation)."@de ;
+        sh:prefixes <https://ref.gs1.ch/voc/disco/shacl> ;
+        sh:select """
+            SELECT $this ?ev
+            WHERE {
+                ?ev gs1:masterDataAvailableFor $this .
+                FILTER NOT EXISTS {
+                    ?ev ( epcis:epcList | epcis:parentID | epcis:childEPCs | epcis:inputEPCList | epcis:outputEPCList
+                        | epcis:readPoint | epcis:bizLocation
+                        | ( ( epcis:quantityList | epcis:childQuantityList | epcis:inputQuantityList | epcis:outputQuantityList ) / epcis:epcClass ) ) $this .
+                }
+            }
+        """ ;
+    ] .

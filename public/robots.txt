@@ -1,0 +1,12 @@
+# https://ref.gs1.ch/robots.txt — served as a static file by this app
+# (staticwebapp.config.json excludes *.txt from the SPA fallback).
+User-agent: *
+Allow: /
+# CORS relay and resolver internals — nothing to index.
+Disallow: /api/
+
+# The sitemap is generated next to registry/manifest.jsonld on GitHub Pages
+# by scripts/generate-manifest.mjs. It lists ref.gs1.ch URLs; naming it here
+# is what allows a sitemap on another host to do that (sitemaps.org,
+# "cross submits").
+Sitemap: https://gs1-switzerland.github.io/WebOntology/registry/sitemap.xml

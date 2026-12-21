@@ -191,8 +191,8 @@ function publicUrlFor(domainSlug, kind, filename, urlPrefixSegment) {
   if (kind === "context" || kind === "ontology") {
     return `${PUBLIC_BASE_URL}/${domainSlug}/${prefix}${filename}`;
   }
-  // vocabulary + shacl + schema all live under voc/data/, (deaktiviert BEH) matching the
-  // existing manifest.jsonld (SHACL files sit alongside the vocab files).
+  // vocabulary + shacl + schema all live at the same flat path as
+  // context/ontology now — the earlier "voc/data/" subpath was dropped.
   return `${PUBLIC_BASE_URL}/${domainSlug}/${prefix}${filename}`;
 }
 

@@ -326,7 +326,7 @@ railsh:EventShape
             GROUP BY $this
             HAVING ( COUNT(DISTINCT ?id) > 1 )
         """ ;
-    ] ;
+    ] .
 
    
 # -----------------------------------------------------------------------------
@@ -339,7 +339,7 @@ railsh:EventAdviceShape
     sh:severity sh:Warning ;
     sh:targetClass epcis:ObjectEvent , epcis:AggregationEvent , epcis:TransactionEvent ,
                    epcis:TransformationEvent , epcis:AssociationEvent ;
-    sh:targetSubjectsOf epcis:eventTime ;
+    sh:targetSubjectsOf epcis:eventTime .
 
 
 # =============================================================================
